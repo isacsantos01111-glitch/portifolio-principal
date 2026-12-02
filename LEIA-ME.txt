@@ -1,0 +1,19 @@
+PORTFÓLIO DO ISAC — COMO USAR
+=============================
+
+Para ver o site: dê dois cliques em index.html (abre no navegador).
+Não precisa de internet: fontes e ícones já estão dentro da pasta.
+
+O que tem em cada lugar
+  index.html   -> os textos e a estrutura do site
+  css/style.css -> cores, tamanhos e visual (as cores ficam no começo, em :root)
+  js/script.js  -> o que se mexe: tema claro/escuro, menu, filtro, janelas
+  assets/       -> suas fotos (academia.jpg e academia2.jpg), fontes e ícones
+
+Para trocar as fotos: coloque a nova foto em assets/ com o mesmo nome.
+
+Quando tiver GitHub e LinkedIn:
+  abra index.html, procure por "SEU-USUARIO" (fica no topo, dentro do menu),
+  tire as marcas <!-- e --> e troque pelos seus nomes reais.
+
+Para publicar de graça: GitHub Pages (me peça que eu explico o passo a passo).

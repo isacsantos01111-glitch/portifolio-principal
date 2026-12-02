@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isac de Jesus Santos | Desenvolvedor Front-End & TI</title>
+    <meta name="description" content="Portfólio de Isac de Jesus Santos — Desenvolvedor Front-End em formação (Eurofarma), buscando oportunidade como Jovem Aprendiz em TI.">
+    <meta name="theme-color" content="#070709">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Isac de Jesus Santos | Desenvolvedor Front-End & TI">
+    <meta property="og:description" content="Estudante de Front-End na Eurofarma em busca da primeira vaga de Jovem Aprendiz em TI.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff1e43'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EIS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Ir para o conteúdo</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header id="header">
+        <a href="#home" class="logo" aria-label="Isac Santos, voltar ao início">
+            <span class="logo-bracket">&lt;</span>Isac <span>Santos</span><span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="navMenu" aria-label="Navegação principal">
+            <ul class="menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#about" class="nav-link">Sobre</a></li>
+                <li><a href="#pillars" class="nav-link">Competências</a></li>
+                <li><a href="#projects" class="nav-link">Projetos</a></li>
+                <li><a href="#contact" class="nav-link">Contato</a></li>
+            </ul>
+            <ul class="social">
+                <li><a href="mailto:isacsantos01111@gmail.com" title="E-mail" aria-label="Enviar e-mail"><i class="fa-solid fa-envelope"></i></a></li>
+                <li><a href="https://github.com/isacsantos01111-glitch" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="Ver perfil no GitHub"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="https://linkedin.com/in/isacsantos01111" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Ver perfil no LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
+                <li><a href="https://wa.me/5511983940955" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Conversar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+                <li>
+                    <button type="button" id="trocaTema" class="theme-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false" title="Mudar para o tema claro">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="status-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Disponível para Jovem Aprendiz em TI • Itapevi/SP</span>
+                    </div>
+
+                    <h1>Isac de Jesus <span>Santos</span></h1>
+
+                    <p class="role-line">
+                        <span class="prompt" aria-hidden="true">&gt;_</span>
+                        <span id="typedHeadline">Desenvolvimento Front-End • HTML5, CSS3 &amp; JavaScript</span>
+                        <span class="cursor" aria-hidden="true">|</span>
+                    </p>
+
+                    <p class="hero-summary">
+                        Estudante de <strong>Desenvolvimento Front-End na Eurofarma</strong>, focado em construir interfaces web organizadas e responsivas. Busco minha primeira oportunidade como <strong>Jovem Aprendiz em TI</strong> para somar energia, organização e aprendizado contínuo, com evolução planejada em <strong>Python e Cibersegurança</strong>.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Ver Projetos</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">Entrar em Contato</a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <strong>01 • Atual</strong>
+                            <span>Front-End na Eurofarma</span>
+                        </div>
+                        <div class="metric">
+                            <strong>02 • Próximo Passo</strong>
+                            <span>Programação em Python</span>
+                        </div>
+                        <div class="metric">
+                            <strong>03 • Horizonte</strong>
+                            <span>Engenharia de Cibersegurança</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="avatar-frame">
+                        <img src="assets/academia.jpg" alt="Isac de boné e regata preta, em uma foto no espelho da academia" width="900" height="1200" fetchpriority="high">
+                        <div class="avatar-caption">
+                            <span>ISAC DE JESUS SANTOS</span>
+                            <small>FRONT-END • ROTINAS DIGITAIS • ITAPEVI-SP</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section class="sobre reveal" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-tag">// 01. Trajetória &amp; Perfil</span>
+                    <h2>Sobre <span>mim</span></h2>
+                </div>
+
+                <div class="about-layout">
+                    <div class="about-photo">
+                        <img src="assets/academia2.jpg" alt="Isac de boné, tirando uma foto no espelho da academia" width="900" height="1200" loading="lazy">
+                    </div>
+
+                    <div class="about-content">
+                        <p class="lead">
+                            Sou <strong>Isac de Jesus Santos</strong>, estudante do 1º ano do Ensino Médio em Itapevi-SP e interessado em tecnologia. Construo minha base unindo estudo prático de programação e experiência no atendimento ao público.
+                        </p>
+                        <p>
+                            Curso <strong>Desenvolvimento Front-End na Eurofarma</strong>, praticando HTML5, CSS3, JavaScript e lógica de programação. Também tenho certificados introdutórios em <strong>Marketing Digital e Inglês Business</strong> (Kaptiva).
+                        </p>
+                        <p>
+                            Atuo como <strong>Atendente e Garçom Freelancer</strong> desde janeiro de 2025, rotina que reforçou minha comunicação, pontualidade, organização e trabalho em equipe. No médio e longo prazo, quero aprofundar meus estudos em <strong>Python</strong> e atuar na área de <strong>Cibersegurança</strong>.
+                        </p>
+
+                        <div class="roadmap-list">
+                            <div class="roadmap-item active">
+                                <span class="step-tag">Agora</span>
+                                <h3>Front-End &amp; Jovem Aprendiz</h3>
+                                <p>Formação na Eurofarma (HTML5, CSS3, JS) e busca pela primeira vaga em TI.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <span class="step-tag">Próximo Passo</span>
+                                <h3>Programação em Python</h3>
+                                <p>Lógica de programação, automação de tarefas e manipulação de dados.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <span class="step-tag">Longo Prazo</span>
+                                <h3>Cibersegurança</h3>
+                                <p>Boas práticas de segurança web, redes e proteção de sistemas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPETÊNCIAS / PILARES -->
+        <section class="pilares reveal" id="pillars">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-tag">// 02. Habilidades &amp; Diferenciais</span>
+                    <h2>Minhas <span>competências</span></h2>
+                    <p class="section-sub">Fundamentos iniciais de desenvolvimento web somados à organização e experiência prática no dia a dia.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card stagger-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-code"></i></div>
+                        <h3>Desenvolvimento Front-End</h3>
+                        <p>Construção de páginas web estruturadas, responsivas e com interatividade inicial.</p>
+                        <ul class="pillar-points">
+                            <li>HTML5 semântico e CSS3 (Flexbox, Grid e responsividade)</li>
+                            <li>Noções de JavaScript, lógica e manipulação do DOM</li>
+                            <li>Organização de pastas e arquivos de projeto</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card stagger-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-laptop-file"></i></div>
+                        <h3>Rotinas Digitais &amp; Apoio</h3>
+                        <p>Conhecimentos complementares que ajudam na adaptação ao ambiente de trabalho.</p>
+                        <ul class="pillar-points">
+                            <li>Noções de Marketing Digital (Kaptiva)</li>
+                            <li>Inglês Business introdutório (Kaptiva)</li>
+                            <li>Facilidade com computador e ferramentas digitais</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card stagger-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3>Postura Profissional</h3>
+                        <p>Vivência real de atendimento e trabalho em equipe desde 2025.</p>
+                        <ul class="pillar-points">
+                            <li>Comunicação clara, pontualidade e responsabilidade</li>
+                            <li>Agilidade e organização em rotinas movimentadas</li>
+                            <li>Vontade de aprender e evoluir continuamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="trabalhos reveal" id="projects">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-tag">// 03. Portfólio &amp; Prática</span>
+                    <h2>Meus <span>projetos</span></h2>
+                    <p class="section-sub">Projetos e exercícios práticos desenvolvidos durante os estudos de Front-End.</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filtrar projetos">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos (2)</button>
+                    <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Front-End (2)</button>
+                </div>
+
+                <div class="cards" id="projectsGrid">
+                    <article class="card stagger-item" data-category="frontend">
+                        <div class="card-thumb">
+                            <span class="card-status live">Em evolução</span>
+                            <span class="card-index">01</span>
+                            <div class="thumb-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+                        </div>
+                        <h3>Portfólio Pessoal Responsivo</h3>
+                        <p>Página web com tema claro/escuro, layout adaptável, filtro de projetos e janela de detalhes.</p>
+                        <div class="tech-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <button type="button" class="btn-card" data-open-modal="proj1">
+                            <span>Ver detalhes</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </article>
+
+                    <article class="card stagger-item" data-category="frontend">
+                        <div class="card-thumb">
+                            <span class="card-status live">Em prática</span>
+                            <span class="card-index">02</span>
+                            <div class="thumb-icon" aria-hidden="true"><i class="fa-solid fa-hand-pointer"></i></div>
+                        </div>
+                        <h3>Exercícios de Web &amp; Lógica</h3>
+                        <p>Atividades práticas do curso da Eurofarma focadas em estruturação de páginas, estilos e interação.</p>
+                        <div class="tech-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <button type="button" class="btn-card" data-open-modal="proj2">
+                            <span>Ver detalhes</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="contato reveal" id="contact">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-tag">// 04. Contato</span>
+                    <h2>Vamos conversar sobre <span>oportunidades</span>?</h2>
+                    <p class="section-sub">Disponível para vagas de Jovem Aprendiz em TI / Front-End em Itapevi e região.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="info">
+                        <h3>Contato direto</h3>
+                        <p class="info-sub">Itapevi - SP • Clique para chamar ou copie os dados abaixo.</p>
+
+                        <ul class="contact-list">
+                            <li>
+                                <a href="tel:+5511983940955">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span>(11) 98394-0955</span>
+                                </a>
+                                <button type="button" class="copy-btn" data-copy="+5511983940955" title="Copiar telefone" aria-label="Copiar telefone">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </li>
+
+                            <li>
+                                <a href="mailto:isacsantos01111@gmail.com">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>isacsantos01111@gmail.com</span>
+                                </a>
+                                <button type="button" class="copy-btn" data-copy="isacsantos01111@gmail.com" title="Copiar e-mail" aria-label="Copiar e-mail">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </li>
+
+                            <li>
+                                <a href="https://wa.me/5511983940955" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>Conversar no WhatsApp</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <form id="contactForm">
+                        <h3>Enviar uma mensagem</h3>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="nome">Nome</label>
+                                <input type="text" name="nome" id="nome" placeholder="Seu nome ou empresa" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="telefone">Telefone (opcional)</label>
+                                <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">E-mail</label>
+                            <input type="email" name="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="mensagem">Sua mensagem</label>
+                            <textarea name="mensagem" id="mensagem" placeholder="Olá Isac, vi seu portfólio e gostaria de conversar..." required></textarea>
+                        </div>
+
+                        <div class="btns">
+                            <button type="reset" class="btn-reset">Limpar</button>
+                            <button type="submit" class="btn btn-primary">
+                                <span>Enviar Mensagem</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+
+                        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE DETALHES -->
+    <div class="modal-overlay" id="projectModal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="modal-category" id="modalCategory">Categoria</span>
+            <h3 id="modalTitle">Título do Projeto</h3>
+            <p id="modalDescription">Descrição do projeto.</p>
+            <div class="modal-notes">
+                <h4>Pontos principais</h4>
+                <ul id="modalBullets"></ul>
+            </div>
+            <div class="modal-tech" id="modalTech"></div>
+            <div class="modal-footer">
+                <a href="#contact" class="btn btn-primary" id="modalContactBtn">Falar com Isac</a>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 Isac de Jesus Santos. Todos os direitos reservados.</p>
+            <span class="footer-note">Jovem Aprendiz TI • Front-End (Eurofarma)</span>
+            <a href="#home" class="footer-top-link"><i class="fa-solid fa-arrow-up"></i> Voltar ao topo</a>
+        </div>
+    </footer>
+</body>
+
+</html>
