@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isacsantos01111-glitch.github.io/portifolio-principal/sitemap.xml
