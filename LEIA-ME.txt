@@ -1,4 +1,4 @@
-PORTFÓLIO DO ISAC — COMO USAR
+PORTFÓLIO DO ISAC - COMO USAR
 =============================
 
 Para ver o site: dê dois cliques em index.html (abre no navegador).
@@ -12,18 +12,52 @@ O QUE TEM EM CADA LUGAR
   css/style.css      -> visual do site. As cores dos temas escuro e claro
                         ficam no começo do arquivo, em :root e html.light-theme.
   js/script.js       -> tema claro/escuro, menu mobile, filtro de projetos,
-                        janela de detalhes, copiar contato e formulário.
+                        janela de detalhes, links dos repositórios, copiar
+                        contato e formulário.
   assets/            -> fotos (foto-principal.jpg, academia.jpg, academia2.jpg),
                         capturas dos projetos (assets/projetos/*.jpg), fontes
                         locais (Bricolage Grotesque, Instrument Serif, JetBrains
                         Mono e Plus Jakarta Sans) e ícones do Font Awesome.
-  projetos/          -> demos reais que abrem dentro do próprio portfólio:
+  projetos/          -> demos reais que abrem dentro do próprio portfólio e
+                        também são publicadas em repositórios próprios:
                         kicks-lab/          (8 tênis com carrinho e favoritos)
                         catalogo-tech/      (24 produtos, favoritos e sacola)
                         lista-de-tarefas/   (tarefas com progresso)
                         calculadora/        (calculadora em JS puro)
                         buraco-negro/       (simulação em Canvas 2D)
                         agregador-de-links/ (página de links pessoais)
+                        techdesk/           (central de chamados de TI, claro/escuro)
+                        finora/             (painel financeiro pessoal, claro/escuro)
+  README.md          -> apresentação do repositório no GitHub.
+
+PROJETOS PUBLICADOS (GitHub Pages)
+  Portfólio principal:
+    https://isacsantos01111-glitch.github.io/portifolio-principal/
+    Repositório: https://github.com/isacsantos01111-glitch/portifolio-principal
+  KICKS LAB:
+    https://isacsantos01111-glitch.github.io/kicks-lab/
+    Repositório: https://github.com/isacsantos01111-glitch/kicks-lab
+  Catálogo Tech:
+    https://isacsantos01111-glitch.github.io/catalogo-tech/
+    Repositório: https://github.com/isacsantos01111-glitch/catalogo-tech
+  Lista de Tarefas:
+    https://isacsantos01111-glitch.github.io/lista-de-tarefas/
+    Repositório: https://github.com/isacsantos01111-glitch/lista-de-tarefas
+  Calculadora:
+    https://isacsantos01111-glitch.github.io/calculadora/
+    Repositório: https://github.com/isacsantos01111-glitch/calculadora
+  Buraco Negro TON 618:
+    https://isacsantos01111-glitch.github.io/buraco-negro-ton-618/
+    Repositório: https://github.com/isacsantos01111-glitch/buraco-negro-ton-618
+  Agregador de Links:
+    https://isacsantos01111-glitch.github.io/agregador-de-links/
+    Repositório: https://github.com/isacsantos01111-glitch/agregador-de-links
+  TechDesk:
+    https://isacsantos01111-glitch.github.io/techdesk/
+    Repositório: https://github.com/isacsantos01111-glitch/techdesk
+  Finora:
+    https://isacsantos01111-glitch.github.io/finora/
+    Repositório: https://github.com/isacsantos01111-glitch/finora
 
 COMO EDITAR
   - Trocar fotos: coloque a nova imagem em assets/ com o mesmo nome
@@ -34,15 +68,16 @@ COMO EDITAR
   - Adicionar um projeto novo:
       1. Copie a pasta do projeto para dentro de projetos/.
       2. Copie um <article class="card"> em index.html e ajuste título, descrição,
-         tags, o link "Abrir projeto" e o botão "Ver detalhes".
+         tags, o link "Abrir projeto", o botão do GitHub e o botão "Ver detalhes".
       3. Em js/script.js, adicione a entrada correspondente no objeto
-         projectsData (categoria, título, descrição, destaques, tecnologias e URL).
+         projectsData (categoria, título, descrição, destaques, tecnologias, URL,
+         repositório e rótulo do link).
   - Links de contato: e-mail, telefone/WhatsApp, GitHub e LinkedIn já estão
     preenchidos em index.html, curriculo.html e nos projetos copiados.
   - O formulário de contato abre o aplicativo de e-mail do visitante com a
     mensagem pronta (não precisa de servidor).
 
-PROJETOS COPIADOS — AJUSTES FEITOS
+PROJETOS COPIADOS - AJUSTES FEITOS
   As cópias em projetos/ foram corrigidas e melhoradas para funcionar sem
   servidor e sem erros:
   - KICKS LAB: script correto (js/script.js), 8 modelos em 4 categorias com
@@ -51,18 +86,28 @@ PROJETOS COPIADOS — AJUSTES FEITOS
     modelos relacionados; link "Voltar ao catálogo" funcionando.
   - Catálogo Tech: refeito com layout próprio, ícones SVG, busca sem acento,
     filtros, ordenação, paginação, favoritos, modal de detalhes e sacola com
-    frete grátis — tudo salvo no navegador (localStorage).
+    frete grátis - tudo salvo no navegador (localStorage).
   - Lista de Tarefas: corrigida a geração de IDs (tarefas criadas no mesmo
     instante não se misturam mais) e mantidos progresso, filtros e persistência.
+  - Calculadora: operações encadeadas, teclado, vírgula decimal, sem eval.
   - Buraco Negro TON 618: simulação em Canvas 2D com disco de acreção em
     partículas, arrastar para inclinar/girar, pausa (Espaço), tela cheia (F),
     botões na tela e início pausado para quem prefere menos movimento.
   - Agregador de Links: ícones agora são locais (sem CDN), links reais de
     GitHub/LinkedIn/WhatsApp/portfólio, sem alerta de boas-vindas ao abrir e
     imagem de perfil otimizada.
-  - Os cards do portfólio agora usam capturas reais dos projetos
-    (assets/projetos/*.jpg), geradas a partir das próprias páginas.
-  As pastas originais fora daqui não foram alteradas.
+  - TechDesk: central de chamados de TI com 14 chamados, 7 categorias, 3 artigos
+    na base de conhecimento, SLA em tempo real, gráficos SVG, filtros, drawer de
+    detalhes, modal de novo chamado, temas claro/escuro e persistência local.
+  - Finora: painel financeiro pessoal com demonstração de 6 meses, saldo,
+    gráfico de evolução, donut por categoria, transações com busca/filtros/
+    paginação, metas, orçamento mensal, modal com validação, temas claro/escuro
+    e persistência local.
+  - Todos os projetos têm fontes e ícones locais (funcionam offline e no
+    GitHub Pages) e README próprio com capturas em screenshots/.
+  - Os cards do portfólio usam capturas reais dos projetos
+    (assets/projetos/*.jpg).
+  As pastas originais de outros assuntos fora daqui não foram alteradas.
 
 CURRÍCULO EM PDF
   Abra curriculo.html e clique em "Salvar em PDF / Imprimir". Na janela de
@@ -77,7 +122,9 @@ COMO PUBLICAR DE GRAÇA (GitHub Pages)
      pasta / (root). Salve.
   4. Em alguns minutos o site fica disponível em:
      https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
-  5. Atualize o link do portfólio dentro de projetos/agregador-de-links/index.html
+  5. Cada projeto em projetos/ também pode ser publicado como repositório
+     próprio (o arquivo .nojekyll já está incluído).
+  6. Atualize o link do portfólio dentro de projetos/agregador-de-links/index.html
      se mudar o endereço.
 
 DICAS PARA A VAGA DE JOVEM APRENDIZ

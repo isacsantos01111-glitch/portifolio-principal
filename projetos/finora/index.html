@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finora — painel financeiro pessoal com saldo, gráfico de evolução, despesas por categoria, transações, metas e orçamento mensal. Projeto de Isac Santos em HTML, CSS e JavaScript puro.">
+  <meta name="theme-color" content="#f3efe6">
+  <title>Finora — Clareza para o seu dinheiro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230e3b2c'/%3E%3Ccircle cx='48' cy='17' r='8' fill='%23d6f26b'/%3E%3Cpath d='M27 49V29c0-7 5-11 12-11h3' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M23 34h15' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <script>
+    (function () {
+      try {
+        var salvo = localStorage.getItem('finora.theme');
+        var prefereEscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = salvo === 'dark' || salvo === 'light' ? salvo : (prefereEscuro ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script src="js/script.js?v=1" defer></script>
+</head>
+
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-2.3-1.6-2.35 1.6-2.35-1.6L9.65 20.5 7.3 18.9 5 20.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14.5 2.6A9 9 0 0 1 21.4 9.5h-6.9z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7L7 17M16 17H7V8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 8h14.5a1.5 1.5 0 0 1 1.5 1.5V13h-5a2.5 2.5 0 0 1 0-5"/><path d="M16.5 13h.01"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+    <symbol id="i-piggy" viewBox="0 0 24 24"><path d="M4 13c0-3.6 3.4-6.5 8-6.5 1.5 0 3 .3 4.2 1H20l-1.7 2.4c.5.9.7 2 .7 3.1 0 3.5-3.3 6.3-7.5 6.5"/><path d="M9 19.5V17M15 18.5V16"/><path d="M7.5 11.5H5.2L4 8.5l2.8.7"/><path d="M8 10.5h.01"/><path d="M12.5 6.5V4l2.5 1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.4 6.3 2.1-6.3 2.1L12 19.5l-2.2-6.4L3.5 11l6.3-2.1z"/><path d="M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3 8-7.5 9.5-4.5-1.5-7.5-5.1-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 9.8"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="11" rx="2"/><path d="M2.5 19.5h19l-1.2-2.2H3.7z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L3.5 10.8l5.7 2.1L11 19l3-4.7 5.2 1.5z"/><path d="M9.2 12.9L21 4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 3.5l8.5 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2.2-8H6.2"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5v-4l1.8-5h11.4l1.8 5v4"/><path d="M3 12.5h18"/><path d="M4.5 16.5h15"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M6.5 9h11"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a4.5 4.5 0 0 1 4.4 5.4l-.8 3.7a2.5 2.5 0 0 1-4.3 1.1L15 17H9l-1.3 1.2a2.5 2.5 0 0 1-4.3-1.1l-.8-3.7A4.5 4.5 0 0 1 7 8z"/><path d="M8 11v4M6 13h4M15.5 12h.01M18 14h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7.5h8M8 11h6"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11a7 7 0 0 1 12-4l2 2"/><path d="M18 5v4.5h-4.5"/><path d="M20 13a7 7 0 0 1-12 4l-2-2"/><path d="M6 19v-4.5h4.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3M21 20v-6h-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#visao" aria-label="Finora — início">
+        <span class="brand-mark" aria-hidden="true">f</span>
+        <span class="brand-name">finora<em>.</em></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a class="nav-link is-active" href="#visao" data-section="visao">Visão geral</a>
+        <a class="nav-link" href="#transacoes" data-section="transacoes">Transações</a>
+        <a class="nav-link" href="#metas" data-section="metas">Metas</a>
+        <a class="nav-link" href="#orcamento" data-section="orcamento">Orçamento</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="month-picker" role="group" aria-label="Selecionar mês">
+          <button type="button" class="month-arrow" id="prevMonth" aria-label="Mês anterior">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+          </button>
+          <span class="month-label" id="monthLabel" aria-live="polite">—</span>
+          <button type="button" class="month-arrow" id="nextMonth" aria-label="Próximo mês">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-new" id="btnNew">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>Nova transação</span>
+        </button>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ativar tema escuro" title="Alternar tema claro e escuro" aria-pressed="false">
+          <svg class="ui-icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="ui-icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a class="mobile-link" href="#visao" data-section="visao">Visão geral</a>
+      <a class="mobile-link" href="#transacoes" data-section="transacoes">Transações</a>
+      <a class="mobile-link" href="#metas" data-section="metas">Metas</a>
+      <a class="mobile-link" href="#orcamento" data-section="orcamento">Orçamento</a>
+      <button type="button" class="btn btn-primary" id="btnNewMobile">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        <span>Nova transação</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="visao" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>Seu painel financeiro</p>
+        <h1 id="heroTitle">Dinheiro com <em>clareza</em>,<br>futuro com <strong>folga.</strong></h1>
+        <p class="hero-sub">Veja para onde seu dinheiro vai, quanto sobrou neste mês e o que já está reservado para os seus próximos planos.</p>
+        <div class="hero-chips">
+          <span class="hero-chip"><svg class="ui-icon" aria-hidden="true"><use href="#i-shield"></use></svg>Dados salvos só neste navegador</span>
+          <span class="hero-chip"><svg class="ui-icon" aria-hidden="true"><use href="#i-spark"></use></svg>Atualizado em tempo real</span>
+        </div>
+      </div>
+
+      <aside class="balance-card" aria-label="Saldo total">
+        <span class="balance-orb balance-orb--one" aria-hidden="true"></span>
+        <span class="balance-orb balance-orb--two" aria-hidden="true"></span>
+        <div class="balance-top">
+          <span class="balance-label">Saldo total</span>
+          <span class="balance-badge"><i></i>Visão consolidada</span>
+        </div>
+        <strong class="balance-value" id="totalBalance">R$ 0,00</strong>
+        <p class="balance-delta">
+          <span id="balanceDelta">R$ 0,00</span>
+          <span id="balanceDeltaLabel">de variação no mês selecionado</span>
+        </p>
+        <div class="balance-mini">
+          <div>
+            <span class="mini-label"><i class="mini-dot mini-dot--up"></i>Entrou</span>
+            <strong id="balanceIn">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="mini-label"><i class="mini-dot mini-dot--down"></i>Saiu</span>
+            <strong id="balanceOut">R$ 0,00</strong>
+          </div>
+          <a class="balance-link" href="#transacoes">Ver transações
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============================ INDICADORES ============================ -->
+    <section class="stats-grid" aria-label="Resumo do mês selecionado">
+      <article class="stat-card" style="--tone:#0e3b2c;--tone-bg:#e1f0e6;--delay:0">
+        <div class="stat-head">
+          <span class="stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-trend-up"></use></svg></span>
+          <span class="stat-tag" id="incomeCount">—</span>
+        </div>
+        <span class="stat-label">Receitas do mês</span>
+        <strong class="stat-value" id="incomeValue">R$ 0,00</strong>
+        <span class="stat-foot" id="incomeFoot">—</span>
+      </article>
+      <article class="stat-card" style="--tone:#b84a2e;--tone-bg:#fbe7df;--delay:1">
+        <div class="stat-head">
+          <span class="stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-trend-down"></use></svg></span>
+          <span class="stat-tag" id="expenseCount">—</span>
+        </div>
+        <span class="stat-label">Despesas do mês</span>
+        <strong class="stat-value" id="expenseValue">R$ 0,00</strong>
+        <span class="stat-foot" id="expenseFoot">—</span>
+      </article>
+      <article class="stat-card stat-card--accent" style="--tone:#274a1e;--tone-bg:#e9f4c9;--delay:2">
+        <div class="stat-head">
+          <span class="stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+          <span class="stat-tag" id="resultBadge">—</span>
+        </div>
+        <span class="stat-label">Saldo do mês</span>
+        <strong class="stat-value" id="monthResult">R$ 0,00</strong>
+        <span class="stat-foot" id="monthResultFoot">—</span>
+      </article>
+      <article class="stat-card" style="--tone:#7a5a16;--tone-bg:#f7ecd2;--delay:3">
+        <div class="stat-head">
+          <span class="stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-piggy"></use></svg></span>
+          <span class="stat-tag" id="savingsBadge">—</span>
+        </div>
+        <span class="stat-label">Taxa de poupança</span>
+        <strong class="stat-value" id="savingsRate">0%</strong>
+        <div class="savings-bar" aria-hidden="true"><span id="savingsBarFill"></span><i class="savings-goal-mark" title="Meta de 20%"></i></div>
+        <span class="stat-foot" id="savingsFoot">—</span>
+      </article>
+    </section>
+
+    <!-- ============================== GRÁFICOS ============================== -->
+    <section class="charts-grid" aria-label="Gráficos financeiros">
+      <article class="panel chart-panel">
+        <div class="panel-head panel-head--row">
+          <div>
+            <p class="eyebrow eyebrow--sm"><span></span>Evolução</p>
+            <h2>Seu saldo ao longo do tempo</h2>
+            <p class="panel-sub">Acumulado dos últimos 6 meses, incluindo as transações do mês selecionado.</p>
+          </div>
+          <span class="soft-chip" id="chartChip">6 meses</span>
+        </div>
+        <div class="area-wrap">
+          <svg id="areaChart" class="area-chart" viewBox="0 0 720 270" role="img" aria-label="Gráfico de evolução do saldo"></svg>
+        </div>
+      </article>
+
+      <article class="panel donut-panel">
+        <div class="panel-head">
+          <p class="eyebrow eyebrow--sm"><span></span>Por categoria</p>
+          <h2>Para onde o dinheiro foi</h2>
+          <p class="panel-sub" id="donutSub">Despesas do mês selecionado</p>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-box">
+            <svg id="donut" class="donut" viewBox="0 0 42 42" aria-hidden="true">
+              <circle class="donut-track" cx="21" cy="21" r="15.9155"></circle>
+            </svg>
+            <div class="donut-center">
+              <strong id="donutTotal">R$ 0</strong>
+              <span>em despesas</span>
+            </div>
+          </div>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+        <p class="donut-insight" id="donutInsight"></p>
+      </article>
+    </section>
+
+    <!-- ========================= TRANSAÇÕES / METAS ========================= -->
+    <section class="lower-grid">
+      <article class="panel tx-panel" id="transacoes" aria-labelledby="txTitle">
+        <div class="panel-head panel-head--row tx-head">
+          <div>
+            <p class="eyebrow eyebrow--sm"><span></span>Movimentações</p>
+            <h2 id="txTitle">Transações do mês</h2>
+            <p class="panel-sub" id="txSub">Tudo o que entrou e saiu na sua conta.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-add-soft" id="btnNewInline">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span>Adicionar</span>
+          </button>
+        </div>
+
+        <div class="tx-tools">
+          <label class="search-field" for="txSearch">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span class="sr-only">Buscar transações</span>
+            <input type="search" id="txSearch" placeholder="Buscar por descrição ou categoria..." autocomplete="off">
+            <button type="button" class="search-clear" id="txSearchClear" aria-label="Limpar busca" hidden>
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </label>
+          <div class="type-chips" id="typeChips" role="group" aria-label="Filtrar por tipo">
+            <button type="button" class="type-chip is-active" data-type="todos" aria-pressed="true">Todas</button>
+            <button type="button" class="type-chip" data-type="receita" aria-pressed="false"><i class="dot dot--in"></i>Entradas</button>
+            <button type="button" class="type-chip" data-type="despesa" aria-pressed="false"><i class="dot dot--out"></i>Saídas</button>
+          </div>
+        </div>
+
+        <div class="tx-list" id="txList"></div>
+
+        <div class="tx-empty" id="txEmpty" hidden>
+          <span class="tx-empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+          <h3>Nada por aqui</h3>
+          <p>Nenhuma transação combina com os filtros deste mês. Tente outro termo ou adicione uma nova movimentação.</p>
+          <button type="button" class="btn btn-soft" id="txClearFilters">Limpar filtros</button>
+        </div>
+
+        <div class="panel-foot tx-foot">
+          <span id="txInfo">—</span>
+          <button type="button" class="link-btn" id="txMore" hidden>Mostrar mais</button>
+        </div>
+      </article>
+
+      <div class="side-stack">
+        <article class="panel goals-panel" id="metas" aria-labelledby="goalsTitle">
+          <div class="panel-head panel-head--row">
+            <div>
+              <p class="eyebrow eyebrow--sm"><span></span>Planos</p>
+              <h2 id="goalsTitle">Metas em andamento</h2>
+            </div>
+            <span class="soft-chip" id="goalsChip">3 ativas</span>
+          </div>
+          <div class="goals-list" id="goalsList"></div>
+        </article>
+
+        <article class="panel budget-panel" id="orcamento" aria-labelledby="budgetTitle">
+          <div class="panel-head">
+            <p class="eyebrow eyebrow--sm"><span></span>Limites</p>
+            <h2 id="budgetTitle">Orçamento do mês</h2>
+            <p class="panel-sub">Quanto você já usou do limite de cada categoria.</p>
+          </div>
+          <div class="budget-list" id="budgetList"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Finora — projeto de estudo de <strong>Isac Santos</strong> em HTML, CSS e JavaScript puro. Os dados são fictícios e ficam salvos apenas neste navegador.</p>
+      <div class="footer-actions">
+        <button type="button" class="link-btn link-btn--muted" id="btnReset">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Restaurar demonstração
+        </button>
+        <a class="footer-link" href="https://isacsantos01111-glitch.github.io/portifolio-principal/">Voltar ao portfólio
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================= MODAL: NOVA TRANSAÇÃO ========================= -->
+  <div class="overlay" id="txOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle" tabindex="-1">
+      <div class="modal-head">
+        <div class="modal-head-icon" aria-hidden="true">
+          <svg class="ui-icon"><use href="#i-wallet"></use></svg>
+        </div>
+        <div>
+          <p class="eyebrow eyebrow--sm"><span></span>Novo registro</p>
+          <h2 id="txModalTitle">Adicionar transação</h2>
+        </div>
+        <button type="button" class="modal-close" id="txClose" aria-label="Fechar formulário">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <form class="tx-form" id="txForm" novalidate>
+        <fieldset class="field type-field">
+          <legend>Tipo de movimentação</legend>
+          <div class="type-toggle">
+            <label class="type-option type-option--expense">
+              <input type="radio" name="tipo" value="despesa" checked>
+              <span>
+                <span class="type-option-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+                <span><strong>Despesa</strong><small>Saiu da conta</small></span>
+              </span>
+            </label>
+            <label class="type-option type-option--income">
+              <input type="radio" name="tipo" value="receita">
+              <span>
+                <span class="type-option-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-down-left"></use></svg></span>
+                <span><strong>Receita</strong><small>Entrou na conta</small></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="txDescricao">Descrição</label>
+          <input type="text" id="txDescricao" name="descricao" maxlength="60" placeholder="Ex.: Supermercado da semana" autocomplete="off" aria-describedby="errDescricao">
+          <p class="field-error" id="errDescricao"></p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="txValor">Valor</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">R$</span>
+              <input type="number" id="txValor" name="valor" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" aria-describedby="errValor">
+            </div>
+            <p class="field-error" id="errValor"></p>
+          </div>
+          <div class="field">
+            <label for="txCategoria">Categoria</label>
+            <div class="select-wrap">
+              <select id="txCategoria" name="categoria"></select>
+              <svg class="ui-icon select-arrow" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="txData">Data</label>
+          <div class="input-icon">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+            <input type="date" id="txData" name="data" aria-describedby="errData">
+          </div>
+          <p class="field-error" id="errData"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="txCancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span>Adicionar transação</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================= TOAST ================================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+    <span class="toast-text"></span>
+  </div>
+</body>
+
+</html>

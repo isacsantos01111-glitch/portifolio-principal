@@ -248,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript', 'JSON', 'localStorage'],
             url: 'projetos/kicks-lab/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/kicks-lab',
             linkLabel: 'Abrir KICKS LAB'
         },
         catalogoTech: {
@@ -262,6 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
             url: 'projetos/catalogo-tech/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/catalogo-tech',
             linkLabel: 'Abrir Catálogo Tech'
         },
         listaTarefas: {
@@ -276,6 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
             url: 'projetos/lista-de-tarefas/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/lista-de-tarefas',
             linkLabel: 'Abrir Lista de Tarefas'
         },
         calculadora: {
@@ -290,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript'],
             url: 'projetos/calculadora/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/calculadora',
             linkLabel: 'Abrir Calculadora'
         },
         buracoNegro: {
@@ -304,6 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['Canvas API', 'JavaScript', 'Animação'],
             url: 'projetos/buraco-negro/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/buraco-negro-ton-618',
             linkLabel: 'Abrir Buraco Negro'
         },
         agregador: {
@@ -318,7 +323,38 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
             url: 'projetos/agregador-de-links/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/agregador-de-links',
             linkLabel: 'Abrir Agregador de Links'
+        },
+        techdesk: {
+            category: 'Front-End • Dashboard',
+            title: 'TechDesk — Central de Chamados de TI',
+            description:
+                'Central de chamados de TI em HTML, CSS e JavaScript puro, com 14 chamados fictícios, cálculo de SLA em tempo real, gráficos SVG e base de conhecimento — tudo salvo no navegador.',
+            bullets: [
+                'Visão geral com indicadores, gráfico de volume dos últimos 7 dias e donut por categoria',
+                'Fila de chamados com busca sem acento, filtros, drawer de detalhes, comentários e alteração de status',
+                'Modal de novo chamado com validação, artigos rápidos, painel de atenção e temas claro e escuro'
+            ],
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'localStorage'],
+            url: 'projetos/techdesk/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/techdesk',
+            linkLabel: 'Abrir TechDesk'
+        },
+        finora: {
+            category: 'Front-End • Finanças pessoais',
+            title: 'Finora — Painel Financeiro Pessoal',
+            description:
+                'Painel financeiro pessoal em HTML, CSS e JavaScript puro, com demonstração de 6 meses, transações, metas e orçamento mensal salvos no navegador e temas claro e escuro.',
+            bullets: [
+                'Saldo, entradas, saídas, taxa de poupança, gráfico de evolução em SVG e donut de despesas por categoria',
+                'Transações com busca, filtros, paginação, exclusão e modal de nova transação com validação',
+                'Metas com progresso, orçamento por categoria, navegação entre meses e alternância de tema persistida'
+            ],
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'localStorage'],
+            url: 'projetos/finora/index.html',
+            repo: 'https://github.com/isacsantos01111-glitch/finora',
+            linkLabel: 'Abrir Finora'
         },
         portfolio: {
             category: 'Front-End • Site pessoal',
@@ -332,6 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             tech: ['HTML5', 'CSS3', 'JavaScript', 'Acessibilidade'],
             url: null,
+            repo: 'https://github.com/isacsantos01111-glitch/portifolio-principal',
             linkLabel: 'Você está aqui'
         },
         python: {
@@ -372,6 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTech = document.getElementById('modalTech');
     const modalLink = document.getElementById('modalLink');
     const modalLinkLabel = document.getElementById('modalLinkLabel');
+    const modalRepo = document.getElementById('modalRepo');
     const openModalButtons = document.querySelectorAll('[data-open-modal]');
     const closeModalButtons = document.querySelectorAll('[data-close-modal]');
     let lastFocusedElement = null;
@@ -416,6 +454,16 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 modalLink.hidden = true;
                 modalLink.removeAttribute('href');
+            }
+        }
+
+        if (modalRepo) {
+            if (data.repo) {
+                modalRepo.href = data.repo;
+                modalRepo.hidden = false;
+            } else {
+                modalRepo.hidden = true;
+                modalRepo.removeAttribute('href');
             }
         }
 
