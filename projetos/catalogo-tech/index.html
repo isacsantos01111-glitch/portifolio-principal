@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Catálogo Tech — catálogo de tecnologia com 24 produtos, busca, filtros, favoritos e sacola. Projeto em HTML, CSS e JavaScript puro.">
+  <title>Catálogo Tech</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/produtos.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Biblioteca de ícones (SVG inline, sem dependências externas) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-fone" viewBox="0 0 64 64">
+      <path d="M14 38v-8a18 18 0 0 1 36 0v8"/>
+      <rect x="9" y="33" width="11" height="19" rx="5.5"/>
+      <rect x="44" y="33" width="11" height="19" rx="5.5"/>
+      <path d="M14.5 39v7M49.5 39v7"/>
+    </symbol>
+    <symbol id="i-caixa-som" viewBox="0 0 64 64">
+      <rect x="10" y="16" width="44" height="34" rx="9"/>
+      <circle cx="32" cy="34" r="9"/>
+      <circle cx="32" cy="34" r="3"/>
+      <circle cx="19" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="45" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-fone-fio" viewBox="0 0 64 64">
+      <circle cx="18" cy="20" r="6"/>
+      <circle cx="46" cy="20" r="6"/>
+      <path d="M18 26v10M46 26v10"/>
+      <path d="M18 36c0 10 28 10 28 0"/>
+      <path d="M32 43v8"/>
+    </symbol>
+    <symbol id="i-microfone" viewBox="0 0 64 64">
+      <rect x="24" y="7" width="16" height="29" rx="8"/>
+      <path d="M16 28v2a16 16 0 0 0 32 0v-2"/>
+      <path d="M32 46v10M22 56h20"/>
+      <path d="M27 17h10M27 23h10"/>
+    </symbol>
+    <symbol id="i-soundbar" viewBox="0 0 64 64">
+      <rect x="6" y="25" width="52" height="14" rx="7"/>
+      <circle cx="15" cy="32" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="23.5" cy="32" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="32" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="40.5" cy="32" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="49" cy="32" r="1.7" fill="currentColor" stroke="none"/>
+      <path d="M24 48h16"/>
+    </symbol>
+    <symbol id="i-fone-gamer" viewBox="0 0 64 64">
+      <path d="M13 36v-5a19 19 0 0 1 38 0v5"/>
+      <rect x="8" y="32" width="11" height="19" rx="5.5"/>
+      <rect x="45" y="32" width="11" height="19" rx="5.5"/>
+      <path d="M50.5 51v2a6 6 0 0 1-6 6H37"/>
+      <circle cx="34" cy="59" r="2.5" fill="currentColor" stroke="none"/>
+      <path d="M16 37v8M48 37v8"/>
+    </symbol>
+    <symbol id="i-teclado" viewBox="0 0 64 64">
+      <rect x="6" y="17" width="52" height="30" rx="7"/>
+      <circle cx="15" cy="26" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="23.5" cy="26" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="26" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="40.5" cy="26" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="49" cy="26" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="15" cy="33" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="23.5" cy="33" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="32" cy="33" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="40.5" cy="33" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="49" cy="33" r="1.8" fill="currentColor" stroke="none"/>
+      <path d="M20 41h24" stroke-width="3.4"/>
+    </symbol>
+    <symbol id="i-mouse" viewBox="0 0 64 64">
+      <rect x="18" y="7" width="28" height="50" rx="14"/>
+      <path d="M18 28h28"/>
+      <path d="M32 17v7"/>
+    </symbol>
+    <symbol id="i-mousepad" viewBox="0 0 64 64">
+      <rect x="5" y="17" width="54" height="30" rx="9"/>
+      <rect x="10" y="22" width="44" height="20" rx="6" stroke-dasharray="2.5 4" opacity=".55"/>
+      <rect x="38" y="25" width="10" height="14" rx="5"/>
+    </symbol>
+    <symbol id="i-webcam" viewBox="0 0 64 64">
+      <circle cx="32" cy="27" r="16"/>
+      <circle cx="32" cy="27" r="7"/>
+      <path d="M32 43v3"/>
+      <rect x="20" y="46" width="24" height="8" rx="4"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 64 64">
+      <rect x="7" y="9" width="50" height="33" rx="5"/>
+      <path d="M32 42v10M20 52h24"/>
+    </symbol>
+    <symbol id="i-hub-usb" viewBox="0 0 64 64">
+      <rect x="4" y="27" width="11" height="10" rx="2.5"/>
+      <rect x="13" y="21" width="43" height="22" rx="6"/>
+      <rect x="21" y="28" width="8" height="8" rx="2"/>
+      <rect x="32" y="28" width="8" height="8" rx="2"/>
+      <rect x="43" y="28" width="8" height="8" rx="2"/>
+    </symbol>
+    <symbol id="i-lamp" viewBox="0 0 64 64">
+      <path d="M14 27a16 16 0 0 1 32 0v1H14z"/>
+      <path d="M30 28v21"/>
+      <rect x="18" y="49" width="24" height="6" rx="3"/>
+      <path d="M8 38h4M48 38h4M11 46l3-2M49 46l-3-2"/>
+    </symbol>
+    <symbol id="i-fita-led" viewBox="0 0 64 64">
+      <path d="M6 40c6-13 12-13 18-5s12 8 18 0 11-10 16-5" stroke-width="3"/>
+      <path d="M14 17l1.6-4.2L17.2 17l4.2 1.6-4.2 1.6L15.6 24l-1.6-4.2L9.8 18.6z" fill="currentColor" stroke="none"/>
+      <circle cx="45" cy="21" r="2" fill="currentColor" stroke="none"/>
+      <circle cx="54" cy="48" r="2" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-ventilador" viewBox="0 0 64 64">
+      <circle cx="32" cy="30" r="21"/>
+      <circle cx="32" cy="30" r="4.5" fill="currentColor" stroke="none"/>
+      <path d="M32 30c2-8 8-12 12-9s-2 11-12 9z"/>
+      <path d="M32 30c2-8 8-12 12-9s-2 11-12 9z" transform="rotate(120 32 30)"/>
+      <path d="M32 30c2-8 8-12 12-9s-2 11-12 9z" transform="rotate(240 32 30)"/>
+      <path d="M32 51v6M21 57h22"/>
+    </symbol>
+    <symbol id="i-relogio" viewBox="0 0 64 64">
+      <circle cx="32" cy="34" r="18"/>
+      <path d="M32 23v11l7 4"/>
+      <path d="M23 50l-4 7M41 50l4 7"/>
+      <path d="M32 16v-5M27 8h10"/>
+    </symbol>
+    <symbol id="i-planta" viewBox="0 0 64 64">
+      <path d="M21 39h22l-3 15H24z"/>
+      <path d="M32 39V22"/>
+      <path d="M32 30c-9 0-14-6-14-14 9 0 14 5 14 14z"/>
+      <path d="M32 24c7 0 11-5 11-12-7 0-11 4-11 12z"/>
+    </symbol>
+    <symbol id="i-cabos" viewBox="0 0 64 64">
+      <path d="M18 6v19M32 6v19M46 6v19"/>
+      <rect x="12" y="25" width="40" height="14" rx="6"/>
+      <path d="M18 39v19M32 39v19M46 39v19"/>
+    </symbol>
+    <symbol id="i-mochila" viewBox="0 0 64 64">
+      <path d="M23 20v-4a9 9 0 0 1 18 0v4"/>
+      <rect x="13" y="20" width="38" height="35" rx="10"/>
+      <rect x="22" y="36" width="20" height="11" rx="4"/>
+      <path d="M23 29h18" opacity=".55"/>
+    </symbol>
+    <symbol id="i-suporte" viewBox="0 0 64 64">
+      <rect x="13" y="9" width="38" height="23" rx="4"/>
+      <path d="M7 49l9-10h32l9 10z"/>
+      <path d="M32 32v7"/>
+    </symbol>
+    <symbol id="i-carregador" viewBox="0 0 64 64">
+      <rect x="17" y="21" width="30" height="29" rx="8"/>
+      <path d="M25 21V11M39 21V11"/>
+      <path d="M35 28l-8 10h6l-2 8 8-10h-6z"/>
+    </symbol>
+    <symbol id="i-capa-celular" viewBox="0 0 64 64">
+      <rect x="19" y="7" width="26" height="50" rx="7"/>
+      <rect x="24" y="12" width="12" height="13" rx="4"/>
+      <circle cx="30" cy="16" r="2" fill="currentColor" stroke="none"/>
+      <circle cx="30" cy="21" r="2" fill="currentColor" stroke="none"/>
+      <path d="M28 51h8"/>
+    </symbol>
+    <symbol id="i-power-bank" viewBox="0 0 64 64">
+      <rect x="15" y="12" width="34" height="44" rx="8"/>
+      <path d="M35 22l-9 11h7l-2 9 9-11h-7z"/>
+      <circle cx="23" cy="49" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="29" cy="49" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="35" cy="49" r="1.8" fill="currentColor" stroke="none"/>
+      <circle cx="41" cy="49" r="1.8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-smartwatch" viewBox="0 0 64 64">
+      <path d="M24 19v-8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8"/>
+      <path d="M24 45v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-8"/>
+      <rect x="18" y="19" width="28" height="26" rx="8"/>
+      <path d="M46 27h3M46 37h3"/>
+      <path d="M32 27v6l4 2"/>
+    </symbol>
+
+    <!-- Ícones de interface -->
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M16.5 16.5L21 21"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.5S3.5 15 3.5 9.2A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5.4 8.5h13.2l-1.3 10.3a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7z"/>
+      <path d="M9 8.5V6.6a3 3 0 0 1 6 0v1.9"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8z"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Catálogo Tech — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-spark"></use></svg>
+        </span>
+        <span class="brand-name">Catálogo<strong>Tech</strong></span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Ações">
+        <a class="ghost-link" href="../../index.html">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          <span>Portfólio</span>
+        </a>
+        <button type="button" class="pill-btn" id="btnFavFilter" aria-label="Ver favoritos">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+          <span class="pill-label">Favoritos</span>
+          <span class="count" id="favCount" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="pill-btn pill-btn--primary" id="btnCart" aria-label="Abrir sacola">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+          <span class="pill-label">Sacola</span>
+          <span class="count" id="cartCount" aria-hidden="true">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Tecnologia para o dia a dia</p>
+        <h1 id="heroTitle">Os melhores gadgets,<br><em>em um só lugar.</em></h1>
+        <p class="hero-sub">Fones, periféricos, itens para casa e acessórios escolhidos a dedo. Compare, favorite e monte sua sacola em poucos cliques.</p>
+        <ul class="hero-stats" aria-label="Resumo do catálogo">
+          <li><strong id="statProdutos">24</strong><span>produtos</span></li>
+          <li><strong>4</strong><span>categorias</span></li>
+          <li><strong>3x</strong><span>sem juros</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="showcase-card showcase-card--main">
+          <span class="showcase-badge">Mais vendido</span>
+          <span class="showcase-tile" style="--g1:#cddcff;--g2:#93b4ff">
+            <svg class="p-icon" viewBox="0 0 64 64"><use href="#i-fone"></use></svg>
+          </span>
+          <div class="showcase-meta">
+            <strong>Fone Pulse</strong>
+            <span>R$ 249,90</span>
+          </div>
+        </div>
+        <div class="showcase-card showcase-card--small showcase-card--a">
+          <span class="showcase-tile" style="--g1:#d4ecff;--g2:#7fc4ff">
+            <svg class="p-icon" viewBox="0 0 64 64"><use href="#i-teclado"></use></svg>
+          </span>
+        </div>
+        <div class="showcase-card showcase-card--small showcase-card--b">
+          <span class="showcase-tile" style="--g1:#d4e0ff;--g2:#7f9dff">
+            <svg class="p-icon" viewBox="0 0 64 64"><use href="#i-smartwatch"></use></svg>
+          </span>
+        </div>
+        <div class="showcase-float showcase-float--rating">
+          <span class="float-stars">★★★★★</span>
+          <span><strong>4,9</strong> de avaliação</span>
+        </div>
+        <div class="showcase-float showcase-float--ship">
+          <span class="float-check" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-check"></use></svg>
+          </span>
+          <span>Frete grátis<br><strong>acima de R$ 199</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="catalogo">
+    <section class="tools" aria-label="Busca e filtros">
+      <div class="tools-row">
+        <div class="search-box">
+          <svg class="ui-icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="q" type="search" placeholder="Buscar por nome, categoria ou descrição..." aria-label="Buscar produto" autocomplete="off">
+          <button type="button" class="search-clear" id="clearSearch" aria-label="Limpar busca" hidden>
+            <svg class="ui-icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="select-wrap">
+          <label class="sr-only" for="sort">Ordenar por</label>
+          <select id="sort">
+            <option value="rel">Mais bem avaliados</option>
+            <option value="asc">Menor preço</option>
+            <option value="desc">Maior preço</option>
+            <option value="az">Nome (A–Z)</option>
+          </select>
+          <svg class="ui-icon select-arrow" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    </section>
+
+    <div class="results-bar">
+      <p class="info" id="info" aria-live="polite"></p>
+      <button type="button" class="clear-filters" id="clearFilters" hidden>Limpar filtros</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <nav class="pages" id="pages" aria-label="Paginação"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>Catálogo Tech — projeto de estudo de <strong>Isac Santos</strong> em HTML, CSS e JavaScript puro.</p>
+    <a href="../../index.html">Voltar ao portfólio <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  </footer>
+
+  <!-- Overlay do modal de detalhes -->
+  <div class="overlay" id="modalOverlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar detalhes">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-media" id="modalMedia">
+          <span class="badge" id="modalBadge" hidden></span>
+          <span class="modal-icon"><svg class="p-icon" viewBox="0 0 64 64"><use id="modalIconUse" href="#i-fone"></use></svg></span>
+        </div>
+        <div class="modal-info">
+          <span class="cat" id="modalCat"></span>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-rating">
+            <span class="stars" id="modalStars" aria-hidden="true"></span>
+            <span class="rating-text" id="modalRatingText"></span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="specs" id="modalSpecs"></ul>
+          <div class="modal-price">
+            <div class="price-row">
+              <span class="price" id="modalPrice"></span>
+              <span class="old-price" id="modalOldPrice" hidden></span>
+            </div>
+            <p class="installments" id="modalInstallments"></p>
+          </div>
+          <div class="modal-buy">
+            <div class="qty" role="group" aria-label="Quantidade">
+              <button type="button" id="qtyMinus" aria-label="Diminuir quantidade">
+                <svg class="ui-icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+              </button>
+              <span id="modalQty" aria-live="polite">1</span>
+              <button type="button" id="qtyPlus" aria-label="Aumentar quantidade">
+                <svg class="ui-icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              </button>
+            </div>
+            <button type="button" class="btn-primary btn-add-modal" id="modalAdd">
+              <svg class="ui-icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+              <span>Adicionar à sacola</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Overlay da sacola -->
+  <div class="overlay overlay--drawer" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+      <header class="drawer-head">
+        <h2 id="cartTitle">Sua sacola <span class="drawer-count" id="drawerCount">0</span></h2>
+        <button type="button" class="modal-close" id="cartClose" aria-label="Fechar sacola">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="drawer-body" id="cartBody"></div>
+      <footer class="drawer-foot" id="cartFoot">
+        <div class="ship">
+          <p id="shipMsg"></p>
+          <div class="ship-track" aria-hidden="true"><span id="shipFill"></span></div>
+        </div>
+        <div class="totals">
+          <div class="total-line"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+          <div class="total-line"><span>Frete</span><span id="cartShipping">R$ 0,00</span></div>
+          <div class="total-line total-line--grand"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+        </div>
+        <button type="button" class="btn-primary btn-checkout" id="checkoutBtn">
+          <span>Finalizar pedido</span>
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </button>
+        <p class="cart-disclaimer">Demonstração — nenhum pagamento é realizado.</p>
+      </footer>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span></span>
+  </div>
+</body>
+</html>

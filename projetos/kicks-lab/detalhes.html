@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Tênis • KICKS LAB</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="data/produtos.js" defer></script>
+  <script src="js/detalhes.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">KL</span>
+        <span class="brand__name">KICKS LAB</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Navegação e carrinho">
+        <a href="index.html" class="btn-outline">← Voltar ao catálogo</a>
+        <button type="button" class="btn-accent" id="btnOpenCart">
+          Carrinho <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <div class="container">
+      <p id="statusMsg" class="status-box" role="status">Carregando detalhes do tênis...</p>
+
+      <div id="sneakerDetail"></div>
+
+      <section class="more-section" aria-labelledby="moreTitle">
+        <div class="catalog__top">
+          <div>
+            <span class="kicker">Continue explorando</span>
+            <h2 id="moreTitle">Outros modelos da KICKS LAB</h2>
+          </div>
+        </div>
+        <div id="relatedGrid" class="sneaker-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Carrinho de compras" hidden>
+    <div class="drawer__head">
+      <h2>Seu Carrinho</h2>
+      <button type="button" class="icon-close" id="btnCloseCart" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div class="drawer__body" id="cartItems"></div>
+
+    <div class="drawer__foot">
+      <div class="subtotal-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">R$ 0,00</strong>
+      </div>
+      <div class="drawer__actions">
+        <button type="button" class="btn-outline" id="btnClearCart">Limpar</button>
+        <button type="button" class="btn-accent grow-1" id="btnCheckout">Finalizar pedido</button>
+      </div>
+      <p id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p>&copy; 2026 KICKS LAB • Desenvolvido por Isac Santos</p>
+      <span class="text-muted">Ficha Técnica do Modelo</span>
+    </div>
+  </footer>
+</body>
+
+</html>

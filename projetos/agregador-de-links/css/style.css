@@ -1,0 +1,218 @@
+/* ==========================================================================
+   VARIÁVEIS DE CORES (TEMAS CLARO E ESCURO)
+   ========================================================================== */
+:root {
+    /* Tema Claro: Inspirado no visual clássico do Shanks */
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-border: rgba(154, 23, 23, 0.15);
+    --button-bg: #ffffff;
+    --button-border: rgba(154, 23, 23, 0.2);
+    --button-hover: #fff8f8;
+    --text-primary: #2d1414;
+    --text-secondary: #7e5959;
+    --accent-color: #9a1717; /* Vermelho Ruivo */
+    --gold-color: #cda232;   /* Dourado Pirata */
+    --shadow-premium: 0 10px 30px rgba(154, 23, 23, 0.15);
+    --transition-smooth: all 0.2s ease-in-out;
+}
+
+body.dark-mode {
+    /* Tema Escuro: Inspirado no Haki do Rei */
+    --card-bg: rgba(20, 11, 11, 0.65);
+    --card-border: rgba(154, 23, 23, 0.35);
+    --button-bg: rgba(20, 11, 11, 0.5);
+    --button-border: rgba(154, 23, 23, 0.2);
+    --button-hover: rgba(154, 23, 23, 0.12);
+    --text-primary: #fbf7f7;
+    --text-secondary: #bba2a2;
+    --shadow-premium: 0 12px 35px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   RESET E CONFIGURAÇÃO DA PÁGINA (BODY)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    transition: background-image 0.4s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   CONTAINER CARD PRINCIPAL
+   ========================================================================== */
+main {
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 24px 16px 16px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-premium);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Botão Flutuante de Trocar o Tema */
+#trocaTema {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--button-bg);
+    border: 1px solid var(--button-border);
+    color: var(--accent-color);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+
+#trocaTema:hover {
+    background: var(--button-hover);
+    border-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   EFEITO FLIP DA FOTO DE PERFIL
+   ========================================================================== */
+.foto {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 12px auto;
+    perspective: 1000px;
+    cursor: pointer;
+    position: relative;
+}
+
+.frente,
+.verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(154, 23, 23, 0.25);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.frente img,
+.verso img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.verso {
+    transform: rotateY(180deg);
+}
+
+.foto:hover .frente {
+    transform: rotateY(180deg);
+}
+
+.foto:hover .verso {
+    transform: rotateY(360deg);
+}
+
+/* Textos da Bio */
+h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+    transition: color 0.3s ease;
+}
+
+p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+    margin-bottom: 16px;
+    padding: 0 4px;
+    transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DOS BOTÕES DE LINKS
+   ========================================================================== */
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+ul li {
+    width: 100%;
+}
+
+ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    padding: 9px 16px;
+    background: var(--button-bg);
+    border: 1px solid var(--button-border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Ícones à Esquerda */
+ul li a i {
+    position: absolute;
+    left: 12px;
+    font-size: 1rem;
+    color: var(--accent-color);
+}
+
+/* Efeitos de Hover nos botões (Geral) */
+ul li a:hover {
+    background: var(--button-hover);
+    border-color: var(--gold-color);
+    color: var(--accent-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(154, 23, 23, 0.15);
+}
+
+ul li a:active {
+    transform: translateY(0);
+}
+
+body.dark-mode ul li a:hover {
+    color: #ffffff;
+    border-color: var(--gold-color);
+    background: rgba(154, 23, 23, 0.15);
+}

@@ -1,20 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
     const html = document.documentElement;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // === 1. TEMA CLARO / ESCURO ===
-    // O ícone mostra para qual tema você vai mudar: sol (ir para o claro) ou lua (ir para o escuro).
+    // ======================================================================
+    // 1. TEMA CLARO / ESCURO
+    // ======================================================================
     const themeToggle = document.getElementById('trocaTema');
     const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
 
     function applyTheme(isLight) {
         html.classList.toggle('light-theme', isLight);
-        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f5f6fa' : '#070709');
+        if (themeMeta) themeMeta.setAttribute('content', isLight ? '#faf7f0' : '#080706');
 
         if (themeToggle) {
             themeToggle.classList.toggle('active', isLight);
             themeToggle.setAttribute('aria-pressed', String(isLight));
+            themeToggle.setAttribute('aria-label', isLight ? 'Mudar para o tema escuro' : 'Mudar para o tema claro');
             themeToggle.setAttribute('title', isLight ? 'Mudar para o tema escuro' : 'Mudar para o tema claro');
         }
         if (themeIcon) {
@@ -23,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             localStorage.setItem('theme', isLight ? 'light' : 'dark');
         } catch (err) {
-            // Se o navegador bloquear o armazenamento, o tema só não fica salvo.
+            // Navegador bloqueou o armazenamento: o tema só não fica salvo.
         }
     }
 
@@ -33,17 +37,17 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
         savedTheme = null;
     }
-
-    applyTheme(savedTheme === 'light');
+    applyTheme(savedTheme === 'light' || html.classList.contains('light-theme'));
 
     if (themeToggle) {
-        themeToggle.addEventListener('click', (event) => {
-            event.preventDefault();
+        themeToggle.addEventListener('click', () => {
             applyTheme(!html.classList.contains('light-theme'));
         });
     }
 
-    // === 2. MENU MOBILE ===
+    // ======================================================================
+    // 2. MENU MOBILE
+    // ======================================================================
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
     const navLinks = document.querySelectorAll('.nav-link');
@@ -54,9 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.setAttribute('aria-expanded', String(isOpen));
         menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
         const icon = menuToggle.querySelector('i');
-        if (icon) {
-            icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
+        if (icon) icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
     }
 
     if (menuToggle && navMenu) {
@@ -78,13 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Se a janela ficar grande, o menu aberto do celular se fecha sozinho.
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 920) setMenuState(false);
+            if (window.innerWidth > 1080) setMenuState(false);
         });
     }
 
-    // === 3. BARRA DE PROGRESSO, CABEÇALHO, LINK ATIVO E VOLTAR AO TOPO ===
+    // ======================================================================
+    // 3. BARRA DE PROGRESSO, CABEÇALHO, LINK ATIVO E VOLTAR AO TOPO
+    // ======================================================================
     const header = document.getElementById('header');
     const scrollProgress = document.getElementById('scrollProgress');
     const backToTop = document.getElementById('backToTop');
@@ -103,11 +106,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (scrollProgress) scrollProgress.style.width = `${progress}%`;
         if (header) header.classList.toggle('scrolled', scrollTop > 24);
-        if (backToTop) backToTop.classList.toggle('visible', scrollTop > 380);
+        if (backToTop) backToTop.classList.toggle('visible', scrollTop > 420);
 
         let currentSectionId = '';
         sections.forEach((section) => {
-            const top = section.offsetTop - 130;
+            const top = section.offsetTop - 150;
             if (scrollTop >= top && scrollTop < top + section.offsetHeight) {
                 currentSectionId = section.id;
             }
@@ -124,7 +127,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // requestAnimationFrame evita recalcular a página mais vezes do que o necessário
     let scrollTicking = false;
     window.addEventListener('scroll', () => {
         if (scrollTicking) return;
@@ -136,7 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     updateScrollUI();
 
-    // === 4. ANIMAÇÃO "APARECER AO ROLAR" ===
+    // ======================================================================
+    // 4. REVEAL AO ROLAR
+    // ======================================================================
     const revealElements = document.querySelectorAll('.reveal');
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window && revealElements.length > 0) {
@@ -147,12 +151,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
                     entry.target.classList.add('is-visible');
-                    // Depois que a animação termina, tira o atraso para o hover responder na hora.
-                    setTimeout(() => entry.target.classList.add('is-settled'), 1200);
+                    setTimeout(() => entry.target.classList.add('is-settled'), 1400);
                     obs.unobserve(entry.target);
                 });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+            { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
         );
 
         revealElements.forEach((el) => observer.observe(el));
@@ -160,12 +163,14 @@ document.addEventListener('DOMContentLoaded', () => {
         revealElements.forEach((el) => el.classList.add('is-visible', 'is-settled'));
     }
 
-    // === 5. EFEITO DE DIGITAÇÃO NO HERO ===
+    // ======================================================================
+    // 5. EFEITO DE DIGITAÇÃO NO HERO
+    // ======================================================================
     const typedHeadline = document.getElementById('typedHeadline');
     const phrases = [
-        'Desenvolvimento Front-End • HTML5, CSS3 & JavaScript',
-        'Jovem Aprendiz em TI • Rotinas Digitais',
-        'Trilha em Python • Futuro Engenheiro de Cibersegurança'
+        'Front-end • HTML5, CSS3 & JavaScript',
+        'Jovem Aprendiz em TI • Itapevi/SP',
+        'Python em 2027 • Cibersegurança como meta'
     ];
 
     if (typedHeadline && !prefersReducedMotion) {
@@ -174,29 +179,39 @@ document.addEventListener('DOMContentLoaded', () => {
         let isDeleting = false;
 
         function typeLoop() {
-            const currentPhrase = phrases[phraseIndex];
+            const phrase = phrases[phraseIndex];
+            typedHeadline.textContent = phrase.slice(0, charIndex);
 
-            charIndex += isDeleting ? -1 : 1;
-            typedHeadline.textContent = currentPhrase.slice(0, charIndex);
+            let delay = 55;
 
-            let delay = isDeleting ? 35 : 65;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                delay = 2200;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                delay = 350;
+            if (!isDeleting) {
+                if (charIndex < phrase.length) {
+                    charIndex += 1;
+                } else {
+                    delay = 2400;
+                    isDeleting = true;
+                }
+            } else {
+                if (charIndex > 0) {
+                    charIndex -= 1;
+                    delay = 28;
+                } else {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    charIndex = 0;
+                    delay = 350;
+                }
             }
 
             setTimeout(typeLoop, delay);
         }
 
-        setTimeout(typeLoop, 2200);
+        setTimeout(typeLoop, 2400);
     }
 
-    // === 6. FILTRO DE PROJETOS ===
+    // ======================================================================
+    // 6. FILTRO DE PROJETOS
+    // ======================================================================
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('#projectsGrid .card');
 
@@ -212,60 +227,138 @@ document.addEventListener('DOMContentLoaded', () => {
 
             projectCards.forEach((card) => {
                 const shouldShow = filter === 'all' || card.getAttribute('data-category') === filter;
-                card.style.display = shouldShow ? '' : 'none';
+                card.hidden = !shouldShow;
             });
         });
     });
 
-    // === 7. MODAL DE DETALHES DOS PROJETOS ===
+    // ======================================================================
+    // 7. MODAL DE DETALHES DOS PROJETOS
+    // ======================================================================
     const projectsData = {
-        proj1: {
-            category: 'Front-End • Web',
-            title: 'Portfólio Pessoal Responsivo',
+        kicks: {
+            category: 'Front-End • E-commerce',
+            title: 'KICKS LAB — Catálogo de Tênis',
             description:
-                'Site desenvolvido para apresentar minha trajetória, habilidades e projetos com navegação fluida, alternância de tema e visualização em diferentes telas.',
+                'Vitrine de tênis com 8 modelos em 4 categorias, construída com HTML, CSS e JavaScript puro. Os produtos vêm de um arquivo JSON e o carrinho e os favoritos ficam salvos no navegador.',
             bullets: [
-                'Estrutura semântica em HTML5 e layout adaptável com CSS3',
-                'Filtro interativo de projetos e modal dinâmico de detalhes',
-                'Acesso rápido a telefone, e-mail, WhatsApp e formulário de contato'
+                'Busca por nome, cor, marca, categoria ou descrição e filtros por categoria',
+                'Ordenação por preço ou nome, favoritos e carrinho lateral com subtotal',
+                'Página de detalhes com seleção de tamanho, modelos relacionados e simulação de pedido'
             ],
-            tech: ['HTML5', 'CSS3', 'JavaScript']
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'JSON', 'localStorage'],
+            url: 'projetos/kicks-lab/index.html',
+            linkLabel: 'Abrir KICKS LAB'
         },
-        proj2: {
-            category: 'Front-End • Interatividade',
-            title: 'Interfaces & Lógica no Navegador',
+        catalogoTech: {
+            category: 'Front-End • Catálogo',
+            title: 'Catálogo Tech',
             description:
-                'Práticas de desenvolvimento web focadas em lógica de programação, interação com o usuário e organização de componentes visuais.',
+                'Catálogo de tecnologia com 24 produtos em 4 categorias. Além de buscar, filtrar, ordenar e paginar, o visitante pode favoritar itens e montar uma sacola com cálculo de frete grátis.',
             bullets: [
-                'Manipulação de elementos da página (DOM) e eventos',
-                'Foco em clareza visual, responsividade e boas práticas',
-                'Base prática para evolução em aplicações web mais completas'
+                'Busca que ignora acentos, filtros por categoria e ordenação por preço, nome ou avaliação',
+                'Modal de detalhes com especificações, avaliações, parcelamento e seletor de quantidade',
+                'Favoritos e sacola salvos em localStorage, com subtotal, frete e checkout simulado'
             ],
-            tech: ['JavaScript', 'DOM', 'Front-End']
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
+            url: 'projetos/catalogo-tech/index.html',
+            linkLabel: 'Abrir Catálogo Tech'
         },
-        proj3: {
-            category: 'Próximo Ano • Automação',
-            title: 'Automação de Rotinas com Python',
+        listaTarefas: {
+            category: 'Front-End • Produtividade',
+            title: 'Lista de Tarefas',
             description:
-                'Trilha planejada para o próximo ano focada em escrever scripts em Python para automatizar tarefas repetitivas e organizar informações.',
+                'Aplicação de tarefas com progresso visual e persistência local. Foi feita para praticar manipulação de DOM, eventos e armazenamento no navegador.',
             bullets: [
-                'Aprofundamento em lógica, estruturas de dados e scripts',
-                'Automação de rotinas administrativas e técnicas',
-                'Ferramenta essencial para apoio a análises e segurança'
+                'Adicionar, concluir, apagar e limpar tarefas com animação de entrada',
+                'Filtros de todas, pendentes e concluídas + barra de progresso',
+                'Dados salvos em localStorage: a lista continua ao recarregar a página'
             ],
-            tech: ['Python', 'Automação', 'Scripts']
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
+            url: 'projetos/lista-de-tarefas/index.html',
+            linkLabel: 'Abrir Lista de Tarefas'
         },
-        proj4: {
-            category: 'Cibersegurança • Estudos',
+        calculadora: {
+            category: 'JavaScript • Lógica',
+            title: 'Calculadora',
+            description:
+                'Calculadora completa em JavaScript puro, com operações encadeadas, suporte ao teclado e formatação em português — sem usar eval.',
+            bullets: [
+                'Operações básicas, porcentagem, inversão de sinal, backspace e teclado',
+                'Formatação de milhar com vírgula decimal e limite de dígitos',
+                'Tratamento de divisão por zero e estados de erro'
+            ],
+            tech: ['HTML5', 'CSS3', 'JavaScript'],
+            url: 'projetos/calculadora/index.html',
+            linkLabel: 'Abrir Calculadora'
+        },
+        buracoNegro: {
+            category: 'JavaScript • Canvas',
+            title: 'Buraco Negro TON 618',
+            description:
+                'Simulação visual do quasar TON 618 em Canvas 2D, com disco de acreção em rotação, anel de fótons e campo de estrelas desenhados quadro a quadro.',
+            bullets: [
+                'Disco de acreção com centenas de partículas, nuvens de brilho e efeito Doppler',
+                'Arraste para inclinar e girar a câmera; pause com Espaço e alterne a tela cheia com F',
+                'Céu pré-renderizado, suporte a toque e prefers-reduced-motion (inicia pausado)'
+            ],
+            tech: ['Canvas API', 'JavaScript', 'Animação'],
+            url: 'projetos/buraco-negro/index.html',
+            linkLabel: 'Abrir Buraco Negro'
+        },
+        agregador: {
+            category: 'Front-End • Página de links',
+            title: 'Agregador de Links',
+            description:
+                'Página de links pessoais com visual em vidro (glassmorphism), foto de perfil com efeito flip 3D e alternância de tema com wallpapers próprios.',
+            bullets: [
+                'Cartão central com blur, transparência e foto que gira no hover',
+                'Tema claro/escuro salvo em localStorage, cada um com seu wallpaper',
+                'Links rápidos para portfólio, GitHub, LinkedIn, e-mail e WhatsApp'
+            ],
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
+            url: 'projetos/agregador-de-links/index.html',
+            linkLabel: 'Abrir Agregador de Links'
+        },
+        portfolio: {
+            category: 'Front-End • Site pessoal',
+            title: 'Este Portfólio',
+            description:
+                'Site single-page feito à mão com HTML, CSS e JavaScript puro, reunindo trajetória, competências, projetos e contato em um só lugar.',
+            bullets: [
+                'Tema escuro/dourado por padrão e tema claro persistido em localStorage',
+                'Filtro de projetos, modal de detalhes com armadilha de foco e link ativo por seção',
+                'Animações suaves com IntersectionObserver e suporte a prefers-reduced-motion'
+            ],
+            tech: ['HTML5', 'CSS3', 'JavaScript', 'Acessibilidade'],
+            url: null,
+            linkLabel: 'Você está aqui'
+        },
+        python: {
+            category: 'Em breve • 2027',
+            title: 'Automações em Python',
+            description:
+                'Próxima etapa da trilha: usar Python para automatizar tarefas repetitivas e organizar arquivos, criando base para projetos maiores.',
+            bullets: [
+                'Lógica avançada e estruturas de dados em Python',
+                'Scripts para automatizar rotinas e manipular arquivos',
+                'Base para automações e análises no futuro'
+            ],
+            tech: ['Python', 'Automação', 'Scripts'],
+            url: null
+        },
+        cyber: {
+            category: 'Meta • Cibersegurança',
             title: 'Laboratório de Cibersegurança',
             description:
-                'Espaço voltado aos estudos de segurança da informação, entendimento de vulnerabilidades web e proteção de sistemas.',
+                'Caderno de estudos voltado à segurança da informação: entender vulnerabilidades para construir aplicações mais seguras.',
             bullets: [
-                'Boas práticas de segurança em aplicações web (AppSec)',
-                'Fundamentos de redes, sistemas e defesa digital',
-                'Objetivo de longo prazo em Engenharia de Cibersegurança'
+                'Fundamentos de redes e segurança de aplicações web (AppSec)',
+                'Estudo de vulnerabilidades comuns e boas práticas de defesa',
+                'Objetivo de longo prazo: atuar como engenheiro de cibersegurança'
             ],
-            tech: ['AppSec', 'Segurança Web', 'Redes']
+            tech: ['AppSec', 'Redes', 'Segurança Web'],
+            url: null
         }
     };
 
@@ -277,8 +370,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalDescription = document.getElementById('modalDescription');
     const modalBullets = document.getElementById('modalBullets');
     const modalTech = document.getElementById('modalTech');
-    const modalContactBtn = document.getElementById('modalContactBtn');
+    const modalLink = document.getElementById('modalLink');
+    const modalLinkLabel = document.getElementById('modalLinkLabel');
     const openModalButtons = document.querySelectorAll('[data-open-modal]');
+    const closeModalButtons = document.querySelectorAll('[data-close-modal]');
     let lastFocusedElement = null;
 
     function isModalOpen() {
@@ -313,9 +408,19 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        if (modalLink) {
+            if (data.url) {
+                modalLink.href = data.url;
+                modalLink.hidden = false;
+                if (modalLinkLabel) modalLinkLabel.textContent = data.linkLabel || 'Abrir projeto';
+            } else {
+                modalLink.hidden = true;
+                modalLink.removeAttribute('href');
+            }
+        }
+
         modalOverlay.classList.add('open');
         modalOverlay.setAttribute('aria-hidden', 'false');
-        // Trava a rolagem da página enquanto a janela está aberta
         html.classList.add('modal-lock');
         document.body.classList.add('modal-lock');
         if (modalClose) modalClose.focus();
@@ -327,7 +432,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalOverlay.setAttribute('aria-hidden', 'true');
         html.classList.remove('modal-lock');
         document.body.classList.remove('modal-lock');
-        // Devolve o foco para o botão que abriu a janela
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
             lastFocusedElement.focus({ preventScroll: true });
         }
@@ -339,6 +443,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    closeModalButtons.forEach((btn) => {
+        btn.addEventListener('click', closeModal);
+    });
+
     if (modalClose) modalClose.addEventListener('click', closeModal);
 
     if (modalOverlay) {
@@ -347,8 +455,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (modalContactBtn) modalContactBtn.addEventListener('click', closeModal);
-
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             closeModal();
@@ -356,9 +462,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Com a janela aberta, o Tab fica "preso" dentro dela (acessibilidade para teclado)
+        // Com o modal aberto, o Tab fica preso dentro dele.
         if (event.key === 'Tab' && isModalOpen() && modalBox) {
-            const focusable = modalBox.querySelectorAll('button, a[href]');
+            const focusable = Array.from(
+                modalBox.querySelectorAll('button, a[href]')
+            ).filter((el) => !el.hidden && el.offsetParent !== null);
+
             if (focusable.length === 0) return;
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
@@ -373,7 +482,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // === 8. COPIAR CONTATOS ===
+    // ======================================================================
+    // 8. COPIAR CONTATOS
+    // ======================================================================
     const copyButtons = document.querySelectorAll('.copy-btn');
     const copyFeedback = document.getElementById('copyFeedback');
     let copyTimeout = null;
@@ -421,11 +532,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (!copied) copied = legacyCopy(value);
 
-            showCopyMessage(copied ? `Copiado: ${value}` : 'Não foi possível copiar automaticamente.');
+            showCopyMessage(copied ? `Copiado: ${value}` : `Não foi possível copiar automaticamente. Selecione e copie: ${value}`);
         });
     });
 
-    // === 9. FORMULÁRIO DE CONTATO ===
+    // ======================================================================
+    // 9. FORMULÁRIO DE CONTATO (abre o e-mail com a mensagem pronta)
+    // ======================================================================
     const contactForm = document.getElementById('contactForm');
     const formFeedback = document.getElementById('formFeedback');
 
@@ -457,17 +570,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const mailtoUrl = `mailto:isacsantos01111@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
             window.location.href = mailtoUrl;
+            contactForm.reset();
 
             if (formFeedback) {
                 formFeedback.textContent =
-                    'Seu aplicativo de e-mail foi aberto. Se preferir, fale direto pelo WhatsApp (11) 98394-0955.';
+                    'Seu aplicativo de e-mail foi aberto. Se preferir, fale direto pelo WhatsApp: (11) 98394-0955.';
             }
-
-            contactForm.reset();
-        });
-
-        contactForm.addEventListener('reset', () => {
-            if (formFeedback) formFeedback.textContent = '';
         });
     }
+
+    // ======================================================================
+    // 10. ANO DO RODAPÉ
+    // ======================================================================
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 });

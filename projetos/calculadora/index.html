@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1024;--key:#1b1c3a;--key2:#24264a;--tx:#f3f3ff;--mut:#8a8cc0;--ac:#ffb020;--ac2:#ff6a3d}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px;color:var(--tx);
+background:radial-gradient(60rem 40rem at 10% -10%,#3b2f9e55,transparent),radial-gradient(50rem 40rem at 110% 110%,#ff6a3d33,transparent),var(--bg)}
+.calc{width:min(380px,100%);padding:22px;border-radius:32px;background:#14153099;border:1px solid #ffffff1c;backdrop-filter:blur(18px);box-shadow:0 30px 80px #0008}
+.screen{padding:18px 8px 22px;text-align:right;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#hist{color:var(--mut);font-size:1.05rem;min-height:1.4em}
+#cur{font-size:3.2rem;font-weight:500;letter-spacing:-.02em;line-height:1.1;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{font:inherit;font-size:1.35rem;height:66px;border:0;border-radius:22px;background:var(--key);color:var(--tx);cursor:pointer;transition:transform .08s,filter .15s,background .15s}
+button:hover{filter:brightness(1.25)}button:active{transform:scale(.94)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.fn{background:var(--key2);color:#c9cbff}
+.op{background:#ffb02024;color:var(--ac);font-size:1.6rem}
+.eq{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#1a1030;font-weight:700;box-shadow:0 8px 24px #ff6a3d55}
+.zero{grid-column:span 2}
+small{display:block;text-align:center;margin-top:16px;color:var(--mut);font-size:.8rem}
+</style></head><body>
+<main class="calc" aria-label="Calculadora">
+<div class="screen" aria-live="polite"><div id="hist"></div><div id="cur">0</div></div>
+<div class="keys" id="keys">
+<button class="fn" data-a="clear">C</button><button class="fn" data-a="neg">±</button><button class="fn" data-a="pct">%</button><button class="op" data-o="/">÷</button>
+<button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button><button class="op" data-o="*">×</button>
+<button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button><button class="op" data-o="-">−</button>
+<button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button class="op" data-o="+">+</button>
+<button data-n="0" class="zero">0</button><button data-a="dot">,</button><button class="eq" data-a="eq">=</button>
+<button class="fn" data-a="back" style="grid-column:span 4;height:48px;font-size:1rem">Apagar último dígito</button>
+</div><small>Funciona também com o teclado do computador</small></main>
+<script>
+const $=s=>document.querySelector(s),out=$('#cur'),hist=$('#hist');
+const sym={'+':'+','-':'−','*':'×','/':'÷'};
+let cur='0',prev=null,op=null,fresh=false;
+const fmt=s=>{if(s==='Erro')return s;const[i,d]=s.split('.');const n=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return d!==undefined?n+','+d:n};
+const clean=n=>n===null||!isFinite(n)?'Erro':String(+n.toPrecision(12));
+function calc(a,b,o){a=+a;b=+b;if(o==='+')return a+b;if(o==='-')return a-b;if(o==='*')return a*b;return b===0?null:a/b}
+function render(h){out.textContent=fmt(cur);out.style.fontSize=cur.length>11?'2rem':'';hist.textContent=h!==undefined?h:(prev!==null&&op?fmt(prev)+' '+sym[op]:'')}
+function reset(){if(cur==='Erro'||fresh){cur='0';fresh=false}}
+function num(d){reset();if(cur==='0')cur=d;else if(cur.replace(/[-.]/g,'').length<12)cur+=d;render()}
+function dot(){reset();if(!cur.includes('.'))cur+='.';render()}
+function setOp(o){if(cur==='Erro')return;
+ if(prev!==null&&op&&!fresh){cur=clean(calc(prev,cur,op));if(cur==='Erro'){prev=op=null;render();return}}
+ prev=cur;op=o;fresh=true;render()}
+function eq(){if(prev===null||!op)return;const h=fmt(prev)+' '+sym[op]+' '+fmt(cur)+' =';cur=clean(calc(prev,cur,op));prev=op=null;fresh=true;render(h)}
+function act(a){
+ if(a==='clear'){cur='0';prev=op=null;fresh=false;render()}
+ else if(a==='neg'){if(cur!=='0'&&cur!=='Erro'){cur=cur[0]==='-'?cur.slice(1):'-'+cur;render()}}
+ else if(a==='pct'){if(cur!=='Erro'){cur=clean(+cur/100);render()}}
+ else if(a==='back'){if(fresh||cur==='Erro')cur='0';else cur=cur.length>1&&!(cur.length===2&&cur[0]==='-')?cur.slice(0,-1):'0';render()}
+ else if(a==='dot')dot();else if(a==='eq')eq()}
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.n)num(b.dataset.n);else if(b.dataset.o)setOp(b.dataset.o);else act(b.dataset.a)});
+addEventListener('keydown',e=>{const k=e.key;
+ if(/^\d$/.test(k))num(k);else if(k==='.'||k===',')dot();else if('+-*/'.includes(k)){e.preventDefault();setOp(k)}
+ else if(k==='Enter'||k==='='){e.preventDefault();eq()}else if(k==='Backspace')act('back');else if(k==='Escape')act('clear');else if(k==='%')act('pct')});
+</script></body></html>

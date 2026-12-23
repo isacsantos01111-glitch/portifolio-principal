@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KICKS LAB • Catálogo de Tênis</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="data/produtos.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">KL</span>
+        <span class="brand__name">KICKS LAB</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Ações principais">
+        <button type="button" class="btn-outline" id="btnFavFilter" aria-pressed="false">
+          Favoritos <span class="badge-count" id="favCount">0</span>
+        </button>
+        <button type="button" class="btn-accent" id="btnOpenCart">
+          Carrinho <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__wrap">
+        <div class="hero__text">
+          <span class="kicker">Coleção Front-End • Edição 2026</span>
+          <h1>Tênis pensados para o ritmo da cidade.</h1>
+          <p>
+            Filtre por categoria, marca ou cor, ordene por preço, salve seus
+            favoritos e simule um pedido completo com os dados salvos no navegador.
+          </p>
+          <div class="metrics">
+            <div class="metric">
+              <strong id="totalSneakers">8</strong>
+              <span>Modelos no catálogo</span>
+            </div>
+            <div class="metric">
+              <strong id="totalCategories">4</strong>
+              <span>Categorias</span>
+            </div>
+            <div class="metric">
+              <strong>35–44</strong>
+              <span>Numeração BR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <span class="chip">Destaque da semana</span>
+          <img src="assets/apex-runner.jpg" alt="Tênis Nike Apex Runner Verde Neon e Preto" />
+          <div class="hero__card-footer">
+            <div>
+              <small>Nike • Corrida • Verde Neon e Preto</small>
+              <h2>Apex Runner</h2>
+            </div>
+            <strong>R$ 489,90</strong>
+          </div>
+          <a href="detalhes.html?id=101" class="btn-solid full-w">Explorar modelo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalogTitle">
+      <div class="container">
+        <div class="catalog__top">
+          <div>
+            <span class="kicker">Vitrine interativa</span>
+            <h2 id="catalogTitle">Catálogo de tênis</h2>
+          </div>
+          <p id="resultCount" class="text-muted">Carregando modelos...</p>
+        </div>
+
+        <div class="filters" role="region" aria-label="Filtros do catálogo">
+          <div class="filter-item filter-item--grow">
+            <label for="searchInput">Buscar por modelo, marca, cor ou categoria</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Ex.: runner, nike, vermelho, corrida..."
+            />
+          </div>
+
+          <div class="filter-item">
+            <label for="categorySelect">Categoria</label>
+            <select id="categorySelect">
+              <option value="all">Todas as categorias</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="sortSelect">Ordenação</label>
+            <select id="sortSelect">
+              <option value="default">Padrão da vitrine</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name-asc">Modelo (A–Z)</option>
+            </select>
+          </div>
+
+          <div class="filter-item filter-item--btn">
+            <button type="button" class="btn-outline" id="btnResetFilters">Limpar</button>
+          </div>
+        </div>
+
+        <div id="sneakerGrid" class="sneaker-grid" aria-live="polite">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Carrinho de compras" hidden>
+    <div class="drawer__head">
+      <h2>Seu Carrinho</h2>
+      <button type="button" class="icon-close" id="btnCloseCart" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div class="drawer__body" id="cartItems"></div>
+
+    <div class="drawer__foot">
+      <div class="subtotal-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">R$ 0,00</strong>
+      </div>
+      <div class="drawer__actions">
+        <button type="button" class="btn-outline" id="btnClearCart">Limpar</button>
+        <button type="button" class="btn-accent grow-1" id="btnCheckout">Finalizar pedido</button>
+      </div>
+      <p id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p>&copy; 2026 KICKS LAB • Desenvolvido por Isac Santos</p>
+      <span class="text-muted">HTML5 • CSS3 • JavaScript • JSON</span>
+    </div>
+  </footer>
+</body>
+
+</html>

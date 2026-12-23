@@ -2,18 +2,86 @@ PORTFÓLIO DO ISAC — COMO USAR
 =============================
 
 Para ver o site: dê dois cliques em index.html (abre no navegador).
-Não precisa de internet: fontes e ícones já estão dentro da pasta.
+Funciona offline: fontes, ícones e projetos estão todos dentro desta pasta.
 
-O que tem em cada lugar
-  index.html   -> os textos e a estrutura do site
-  css/style.css -> cores, tamanhos e visual (as cores ficam no começo, em :root)
-  js/script.js  -> o que se mexe: tema claro/escuro, menu, filtro, janelas
-  assets/       -> suas fotos (academia.jpg e academia2.jpg), fontes e ícones
+O QUE TEM EM CADA LUGAR
+  index.html         -> página principal (single-page): início, sobre, trilha,
+                        competências, projetos, processo, FAQ e contato.
+  curriculo.html     -> currículo para imprimir ou salvar em PDF
+                        (botão "Salvar em PDF / Imprimir").
+  css/style.css      -> visual do site. As cores dos temas escuro e claro
+                        ficam no começo do arquivo, em :root e html.light-theme.
+  js/script.js       -> tema claro/escuro, menu mobile, filtro de projetos,
+                        janela de detalhes, copiar contato e formulário.
+  assets/            -> fotos (foto-principal.jpg, academia.jpg, academia2.jpg),
+                        capturas dos projetos (assets/projetos/*.jpg), fontes
+                        locais (Bricolage Grotesque, Instrument Serif, JetBrains
+                        Mono e Plus Jakarta Sans) e ícones do Font Awesome.
+  projetos/          -> demos reais que abrem dentro do próprio portfólio:
+                        kicks-lab/          (8 tênis com carrinho e favoritos)
+                        catalogo-tech/      (24 produtos, favoritos e sacola)
+                        lista-de-tarefas/   (tarefas com progresso)
+                        calculadora/        (calculadora em JS puro)
+                        buraco-negro/       (simulação em Canvas 2D)
+                        agregador-de-links/ (página de links pessoais)
 
-Para trocar as fotos: coloque a nova foto em assets/ com o mesmo nome.
+COMO EDITAR
+  - Trocar fotos: coloque a nova imagem em assets/ com o mesmo nome
+    (foto-principal.jpg, academia.jpg ou academia2.jpg).
+  - Mudar textos: abra index.html e edite direto nas seções.
+  - Mudar as cores: em css/style.css, edite as variáveis de :root (tema escuro)
+    e de html.light-theme (tema claro).
+  - Adicionar um projeto novo:
+      1. Copie a pasta do projeto para dentro de projetos/.
+      2. Copie um <article class="card"> em index.html e ajuste título, descrição,
+         tags, o link "Abrir projeto" e o botão "Ver detalhes".
+      3. Em js/script.js, adicione a entrada correspondente no objeto
+         projectsData (categoria, título, descrição, destaques, tecnologias e URL).
+  - Links de contato: e-mail, telefone/WhatsApp, GitHub e LinkedIn já estão
+    preenchidos em index.html, curriculo.html e nos projetos copiados.
+  - O formulário de contato abre o aplicativo de e-mail do visitante com a
+    mensagem pronta (não precisa de servidor).
 
-Quando tiver GitHub e LinkedIn:
-  abra index.html, procure por "SEU-USUARIO" (fica no topo, dentro do menu),
-  tire as marcas <!-- e --> e troque pelos seus nomes reais.
+PROJETOS COPIADOS — AJUSTES FEITOS
+  As cópias em projetos/ foram corrigidas e melhoradas para funcionar sem
+  servidor e sem erros:
+  - KICKS LAB: script correto (js/script.js), 8 modelos em 4 categorias com
+    fotos reais, dados em data/produtos.json com fallback em data/produtos.js,
+    carrinho, favoritos, busca por marca, página de detalhes com tamanhos e
+    modelos relacionados; link "Voltar ao catálogo" funcionando.
+  - Catálogo Tech: refeito com layout próprio, ícones SVG, busca sem acento,
+    filtros, ordenação, paginação, favoritos, modal de detalhes e sacola com
+    frete grátis — tudo salvo no navegador (localStorage).
+  - Lista de Tarefas: corrigida a geração de IDs (tarefas criadas no mesmo
+    instante não se misturam mais) e mantidos progresso, filtros e persistência.
+  - Buraco Negro TON 618: simulação em Canvas 2D com disco de acreção em
+    partículas, arrastar para inclinar/girar, pausa (Espaço), tela cheia (F),
+    botões na tela e início pausado para quem prefere menos movimento.
+  - Agregador de Links: ícones agora são locais (sem CDN), links reais de
+    GitHub/LinkedIn/WhatsApp/portfólio, sem alerta de boas-vindas ao abrir e
+    imagem de perfil otimizada.
+  - Os cards do portfólio agora usam capturas reais dos projetos
+    (assets/projetos/*.jpg), geradas a partir das próprias páginas.
+  As pastas originais fora daqui não foram alteradas.
 
-Para publicar de graça: GitHub Pages (me peça que eu explico o passo a passo).
+CURRÍCULO EM PDF
+  Abra curriculo.html e clique em "Salvar em PDF / Imprimir". Na janela de
+  impressão do navegador, escolha "Salvar como PDF". O layout já está ajustado
+  para uma folha A4.
+
+COMO PUBLICAR DE GRAÇA (GitHub Pages)
+  1. Crie um repositório no GitHub (ex.: portifolio-principal) e envie o
+     conteúdo desta pasta para a branch main.
+  2. No repositório, abra Settings > Pages.
+  3. Em "Build and deployment", escolha "Deploy from a branch", branch main e
+     pasta / (root). Salve.
+  4. Em alguns minutos o site fica disponível em:
+     https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+  5. Atualize o link do portfólio dentro de projetos/agregador-de-links/index.html
+     se mudar o endereço.
+
+DICAS PARA A VAGA DE JOVEM APRENDIZ
+  - Coloque o link do portfólio e do GitHub no topo do currículo e no LinkedIn.
+  - Ao enviar o currículo em PDF, use o arquivo gerado por curriculo.html.
+  - No primeiro contato, destaque: Front-End na Eurofarma, projetos reais
+    publicados e experiência com atendimento ao público desde 2025.

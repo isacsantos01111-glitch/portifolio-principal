@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Simulação visual do buraco negro TON 618 em Canvas 2D: disco de acreção em rotação, anel de fótons e horizonte de eventos. Arraste para inclinar.">
+  <title>Buraco Negro TON 618 — Simulação em Canvas</title>
+  <style>
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('../../assets/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../../assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('../../assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #f7f1e3;
+      --gold: #ffb347;
+      --gold-soft: #ffd696;
+      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #020207;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    canvas#space {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas#space.dragging { cursor: grabbing; }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(2, 2, 8, 0.62) 0%, rgba(2, 2, 8, 0.18) 30%, transparent 52%),
+        radial-gradient(ellipse at 56% 50%, transparent 40%, rgba(0, 0, 4, 0.55) 82%, rgba(0, 0, 4, 0.88) 100%);
+    }
+
+    /* ---------- Barra superior ---------- */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 28px;
+      pointer-events: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      pointer-events: auto;
+    }
+
+    .chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 10, 18, 0.55);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 190, 90, 0.55);
+      background: rgba(36, 22, 10, 0.72);
+      color: #ffe1ad;
+    }
+
+    .chip:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .chip:active { transform: scale(0.97); }
+
+    #btnPause .ico-play { display: none; }
+    #btnPause[aria-pressed="true"] .ico-pause { display: none; }
+    #btnPause[aria-pressed="true"] .ico-play { display: block; }
+    #btnPause[aria-pressed="true"] {
+      border-color: rgba(255, 179, 71, 0.55);
+      color: var(--gold-soft);
+    }
+
+    /* ---------- Painel de informação ---------- */
+    .panel {
+      position: fixed;
+      left: 44px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: min(340px, 31vw);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 214, 150, 0.92);
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px 2px rgba(255, 150, 50, 0.85);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.35; transform: scale(0.78); }
+    }
+
+    .panel h1 {
+      margin: 16px 0 18px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      color: #fbf6ea;
+      text-shadow: 0 2px 34px rgba(0, 0, 0, 0.7);
+    }
+
+    .panel h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+    }
+
+    .lede {
+      margin: 0 0 24px;
+      max-width: 36ch;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: rgba(247, 241, 227, 0.74);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      gap: 16px 26px;
+      margin: 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .stats dt {
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 227, 0.5);
+    }
+
+    .stats dd {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #fbf6ea;
+      white-space: nowrap;
+    }
+
+    .stats dd span {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0;
+      color: rgba(247, 241, 227, 0.56);
+      white-space: nowrap;
+    }
+
+    .hint {
+      position: fixed;
+      right: 28px;
+      bottom: 24px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: rgba(247, 241, 227, 0.58);
+      pointer-events: none;
+    }
+
+    .hint kbd {
+      margin-right: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 179, 71, 0.3);
+      background: rgba(255, 179, 71, 0.1);
+      color: rgba(255, 214, 150, 0.96);
+      font-family: inherit;
+    }
+
+    .fallback {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 7;
+      margin: 0;
+      padding: 12px 20px;
+      background: rgba(20, 12, 8, 0.92);
+      color: var(--gold-soft);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .topbar { padding: 14px 16px; }
+      .chip { padding: 8px 11px; font-size: 10px; gap: 6px; }
+
+      .vignette {
+        background:
+          linear-gradient(180deg, rgba(2, 2, 8, 0.74) 0%, rgba(2, 2, 8, 0.25) 32%, transparent 48%),
+          radial-gradient(ellipse at 50% 62%, transparent 38%, rgba(0, 0, 4, 0.72) 100%);
+      }
+
+      .panel {
+        left: 20px;
+        right: 20px;
+        top: 74px;
+        width: auto;
+        max-width: 480px;
+        transform: none;
+      }
+
+      .eyebrow { font-size: 10px; letter-spacing: 0.13em; }
+
+      .panel h1 {
+        margin: 10px 0 12px;
+        font-size: clamp(2.6rem, 12vw, 3.6rem);
+      }
+
+      .lede {
+        margin-bottom: 16px;
+        max-width: 44ch;
+        font-size: 0.86rem;
+        line-height: 1.55;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 16px;
+        padding-top: 14px;
+      }
+
+      .stats dd { font-size: 1.04rem; }
+      .stats dd span { font-size: 0.68rem; white-space: normal; }
+      .hint { display: none; }
+    }
+
+    @media (max-width: 860px) and (max-height: 600px) {
+      .lede, .stats { display: none; }
+      .panel h1 { font-size: 2.3rem; margin-bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+      .chip { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="chip" href="../../index.html" aria-label="Voltar ao portfólio de Isac Santos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      <span>Portfólio</span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="chip" id="btnPause" aria-pressed="false" title="Pausar animação (Espaço)">
+        <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+        <span id="pauseLabel">Pausar</span>
+      </button>
+      <button type="button" class="chip" id="btnFull" title="Tela cheia (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span id="fullLabel">Tela cheia</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="panel">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Quasar hiperluminoso · Canvas 2D</p>
+    <h1>TON <em>618</em></h1>
+    <p class="lede">
+      Um dos maiores buracos negros já medidos, a 10,4 bilhões de anos-luz da Terra.
+      O disco de acreção gira ao redor do horizonte de eventos enquanto a luz contorna a escuridão.
+    </p>
+    <dl class="stats">
+      <div>
+        <dt>Massa</dt>
+        <dd>66 bi <span>massas solares</span></dd>
+      </div>
+      <div>
+        <dt>Distância</dt>
+        <dd>10,4 bi <span>anos-luz</span></dd>
+      </div>
+      <div>
+        <dt>Horizonte</dt>
+        <dd>~1.300 UA <span>de raio</span></dd>
+      </div>
+    </dl>
+  </main>
+
+  <p class="hint" aria-hidden="true">
+    <span><kbd>Arraste</kbd> para inclinar</span>
+    <span><kbd>Espaço</kbd> pausa · <kbd>F</kbd> tela cheia</span>
+  </p>
+
+  <noscript>
+    <p class="fallback">Ative o JavaScript para ver a simulação do buraco negro em Canvas.</p>
+  </noscript>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('space');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const bg = document.createElement('canvas');
+      const bctx = bg.getContext('2d');
+      const pauseBtn = document.getElementById('btnPause');
+      const pauseLabel = document.getElementById('pauseLabel');
+      const fullBtn = document.getElementById('btnFull');
+      const fullLabel = document.getElementById('fullLabel');
+
+      const TAU = Math.PI * 2;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        w: 0, h: 0, dpr: 1,
+        cx: 0, cy: 0, R: 80,
+        tilt: 0.3, tiltTarget: 0.3,
+        roll: 0, rollTarget: 0,
+        time: 0,
+        paused: reduceMotion,
+        mobile: false
+      };
+
+      /* Sprites de brilho: núcleo branco -> cor -> transparente */
+      const PALETTE = [
+        [255, 246, 222], // 0 — branco-quente
+        [255, 202, 104], // 1 — dourado
+        [255, 134, 52],  // 2 — laranja
+        [214, 74, 26]    // 3 — brasa
+      ];
+
+      const sprites = PALETTE.map(([r, g, b]) => {
+        const s = 64;
+        const c = document.createElement('canvas');
+        c.width = c.height = s;
+        const x = c.getContext('2d');
+        const grd = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+        grd.addColorStop(0, 'rgba(255,255,255,1)');
+        grd.addColorStop(0.16, `rgba(${r},${g},${b},0.96)`);
+        grd.addColorStop(0.42, `rgba(${r},${g},${b},0.34)`);
+        grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        x.fillStyle = grd;
+        x.fillRect(0, 0, s, s);
+        return c;
+      });
+
+      let stars = [];
+      let particles = [];
+      let clouds = [];
+      let dirty = true;
+
+      /* ------------------------------------------------------------------
+         Céu de fundo (pré-renderizado): gradiente, nebulosas e poeira estelar
+         ------------------------------------------------------------------ */
+      function buildBackground() {
+        const { w, h, dpr, cx, cy } = state;
+        bg.width = Math.max(1, Math.round(w * dpr));
+        bg.height = Math.max(1, Math.round(h * dpr));
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bctx.globalCompositeOperation = 'source-over';
+        bctx.globalAlpha = 1;
+
+        const base = bctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.82);
+        base.addColorStop(0, '#0a0716');
+        base.addColorStop(0.42, '#05050f');
+        base.addColorStop(1, '#020208');
+        bctx.fillStyle = base;
+        bctx.fillRect(0, 0, w, h);
+
+        const blobs = [
+          [0.16, 0.2, 0.44, '92, 78, 196', 0.11],
+          [0.84, 0.76, 0.46, '160, 50, 78', 0.085],
+          [0.72, 0.14, 0.3, '48, 92, 186', 0.075],
+          [0.2, 0.84, 0.36, '196, 86, 42', 0.055],
+          [0.56, 0.5, 0.28, '255, 132, 62', 0.05]
+        ];
+
+        bctx.globalCompositeOperation = 'lighter';
+        for (const [fx, fy, fr, rgb, a] of blobs) {
+          const px = fx * w;
+          const py = fy * h;
+          const pr = fr * Math.max(w, h);
+          const g = bctx.createRadialGradient(px, py, 0, px, py, pr);
+          g.addColorStop(0, `rgba(${rgb},${a})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+          bctx.fillStyle = g;
+          bctx.beginPath();
+          bctx.arc(px, py, pr, 0, TAU);
+          bctx.fill();
+        }
+
+        bctx.globalCompositeOperation = 'source-over';
+        const dust = Math.round(clamp((w * h) / 2300, 180, 720));
+        for (let i = 0; i < dust; i++) {
+          bctx.globalAlpha = rand(0.06, 0.32);
+          bctx.fillStyle = Math.random() < 0.82 ? '#ffffff' : '#ffd9a8';
+          const r = Math.random() < 0.9 ? rand(0.3, 0.8) : rand(0.8, 1.3);
+          bctx.beginPath();
+          bctx.arc(Math.random() * w, Math.random() * h, r, 0, TAU);
+          bctx.fill();
+        }
+        bctx.globalAlpha = 1;
+      }
+
+      /* ------------------------------------------------------------------
+         Estrelas com cintilação
+         ------------------------------------------------------------------ */
+      function buildStars() {
+        const { w, h } = state;
+        const count = Math.round(clamp((w * h) / 2900, 150, 480));
+        const tints = ['#ffffff', '#dfe8ff', '#ffe9c9', '#c9d6ff', '#fff6e8'];
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: Math.random() < 0.06 ? rand(1.5, 2.2) : rand(0.4, 1.15),
+            color: tints[(Math.random() * tints.length) | 0],
+            alpha: rand(0.25, 0.9),
+            phase: Math.random() * TAU,
+            tw: rand(0.4, 1.6),
+            glow: Math.random() < 0.05 ? (Math.random() < 0.5 ? 0 : 1) : -1
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Disco de acreção: partículas + nuvens de brilho
+         ------------------------------------------------------------------ */
+      function buildParticles() {
+        const { w, h } = state;
+        const count = Math.round(clamp((w * h) / 1500, 420, 1500));
+
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const u = Math.random();
+          const r = 1.52 + Math.pow(u, 1.55) * 2.45; // 1.52R .. 3.97R
+          const t = (r - 1.52) / 2.45;
+          const colorIndex = clamp(Math.floor(t * 3 + rand(-0.5, 1.1)), 0, 3);
+
+          particles.push({
+            r,
+            angle: Math.random() * TAU,
+            jitter: (Math.random() - 0.5) * 2 * (0.015 + 0.08 * t),
+            speed: (0.55 / Math.pow(r, 1.5)) * rand(0.9, 1.1),
+            size: rand(0.72, 1.75) * (0.88 + 0.24 * (1 - t)),
+            color: colorIndex,
+            alpha: rand(0.38, 0.95) * (1 - t * 0.3),
+            phase: Math.random() * TAU,
+            twinkle: rand(0.8, 1.9)
+          });
+        }
+
+        clouds = [];
+        const cloudCount = Math.round(clamp((w * h) / 18000, 40, 84));
+        for (let i = 0; i < cloudCount; i++) {
+          const u = Math.random();
+          const r = 1.5 + Math.pow(u, 1.3) * 2.3;
+          const t = (r - 1.5) / 2.3;
+          clouds.push({
+            r,
+            angle: Math.random() * TAU,
+            jitter: (Math.random() - 0.5) * 0.05,
+            speed: (0.45 / Math.pow(r, 1.5)) * rand(0.8, 1.2),
+            size: rand(34, 78),
+            color: Math.random() < 0.42 && t < 0.5 ? 1 : (Math.random() < 0.75 ? 2 : 3),
+            alpha: rand(0.05, 0.11) * (1 - t * 0.35)
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Redimensionamento e câmera
+         ------------------------------------------------------------------ */
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const mobile = w < 860;
+
+        state.w = w;
+        state.h = h;
+        state.dpr = dpr;
+        state.mobile = mobile;
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        state.R = Math.max(34, Math.min(w, h) * (mobile ? 0.112 : 0.104));
+        state.cx = mobile ? w * 0.5 : w * 0.565;
+        state.cy = mobile ? (h < 600 ? h * 0.58 : h * 0.62) : h * 0.5;
+
+        buildBackground();
+        buildStars();
+        buildParticles();
+        dirty = true;
+      }
+
+      /* ------------------------------------------------------------------
+         Atualização da simulação
+         ------------------------------------------------------------------ */
+      function update(dt) {
+        if (state.paused) return;
+        state.time += dt;
+        for (const p of particles) p.angle = (p.angle + p.speed * dt) % TAU;
+        for (const c of clouds) c.angle = (c.angle + c.speed * dt) % TAU;
+      }
+
+      /* ------------------------------------------------------------------
+         Desenho
+         ------------------------------------------------------------------ */
+      function drawStars() {
+        const t = state.time;
+        ctx.globalCompositeOperation = 'source-over';
+        for (const s of stars) {
+          const a = s.alpha * (0.62 + 0.38 * Math.sin(t * s.tw + s.phase));
+          if (a <= 0.02) continue;
+          ctx.globalAlpha = a;
+          if (s.glow >= 0) {
+            const size = s.size * 9;
+            ctx.drawImage(sprites[s.glow], s.x - size / 2, s.y - size / 2, size, size);
+          } else {
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, TAU);
+            ctx.fill();
+          }
+        }
+      }
+
+      function drawAmbient(R, Rm) {
+        const breathe = 0.9 + 0.1 * Math.sin(state.time * 0.7);
+        const g = ctx.createRadialGradient(0, 0, R * 0.8, 0, 0, R * 5.2 * Rm);
+        g.addColorStop(0, `rgba(255,128,48,${0.2 * breathe})`);
+        g.addColorStop(0.32, `rgba(255,90,30,${0.08 * breathe})`);
+        g.addColorStop(0.7, 'rgba(92,62,164,0.035)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 5.2 * Rm, 0, TAU);
+        ctx.fill();
+      }
+
+      function drawHalo(R, Rm) {
+        ctx.save();
+        ctx.lineCap = 'round';
+
+        const grad = ctx.createLinearGradient(-1.7 * R, 0, 1.7 * R, 0);
+        grad.addColorStop(0, '#fff3d1');
+        grad.addColorStop(0.28, '#ffc15a');
+        grad.addColorStop(0.62, '#ff7d22');
+        grad.addColorStop(1, '#b8390f');
+
+        const gradDim = ctx.createLinearGradient(-1.7 * R, 0, 1.7 * R, 0);
+        gradDim.addColorStop(0, 'rgba(255,196,98,0.8)');
+        gradDim.addColorStop(0.5, 'rgba(255,120,36,0.55)');
+        gradDim.addColorStop(1, 'rgba(150,44,12,0.5)');
+
+        // Arco superior (luz da parte de trás do disco dobrada pela gravidade)
+        ctx.shadowColor = 'rgba(255,120,30,0.85)';
+        ctx.shadowBlur = R * 0.55 * Rm;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = 0.86;
+        ctx.lineWidth = R * 0.36 * Rm;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.56 * R * Rm, Math.PI * 1.04, Math.PI * 1.96);
+        ctx.stroke();
+
+        // Linha quente interna do arco
+        ctx.shadowColor = 'rgba(255,220,150,0.95)';
+        ctx.shadowBlur = R * 0.22 * Rm;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = R * 0.075 * Rm;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.42 * R * Rm, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+
+        // Arco inferior, mais fino e discreto
+        ctx.shadowColor = 'rgba(255,110,30,0.7)';
+        ctx.shadowBlur = R * 0.4 * Rm;
+        ctx.strokeStyle = gradDim;
+        ctx.globalAlpha = 0.68;
+        ctx.lineWidth = R * 0.14 * Rm;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.5 * R * Rm, Math.PI * 0.1, Math.PI * 0.9);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawDisc(pass, R, Rm) {
+        const tilt = state.tilt;
+        const px = (R / 90) * Rm;
+        const front = pass === 'front';
+        const t = state.time;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Nuvens de brilho (dão volume ao disco)
+        for (const c of clouds) {
+          const s = Math.sin(c.angle);
+          if ((s >= 0) !== front) continue;
+          const rad = c.r * R * Rm;
+          const x = Math.cos(c.angle) * rad;
+          const y = s * rad * tilt + c.jitter * R * 1.5;
+          const dop = 0.58 + 0.6 * Math.max(0, -Math.cos(c.angle));
+          const size = c.size * px * (front ? 1 : 0.88);
+          ctx.globalAlpha = Math.min(1, c.alpha * (front ? 1 : 0.72) * dop);
+          ctx.drawImage(sprites[c.color], x - size / 2, y - size / 2, size, size);
+        }
+
+        // Partículas
+        for (const p of particles) {
+          const s = Math.sin(p.angle);
+          if ((s >= 0) !== front) continue;
+          const rad = p.r * R * Rm;
+          const x = Math.cos(p.angle) * rad;
+          const y = s * rad * tilt + p.jitter * R * 1.4;
+          const dop = 0.6 + 0.55 * Math.max(0, -Math.cos(p.angle));
+          const tw = 0.84 + 0.16 * Math.sin(t * p.twinkle + p.phase);
+          const size = p.size * px * 5 * (front ? 1 : 0.86);
+          ctx.globalAlpha = Math.min(1, p.alpha * (front ? 1 : 0.7) * dop * tw);
+          ctx.drawImage(sprites[p.color], x - size / 2, y - size / 2, size, size);
+        }
+
+        ctx.restore();
+      }
+
+      function drawPhotonRing(R, Rm) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        const grad = ctx.createLinearGradient(-1.25 * R, 0, 1.25 * R, 0);
+        grad.addColorStop(0, '#fff8e6');
+        grad.addColorStop(0.4, '#ffd27a');
+        grad.addColorStop(0.75, '#ff8a2a');
+        grad.addColorStop(1, '#c54812');
+
+        // Halo largo ao redor do anel
+        ctx.strokeStyle = 'rgba(255,110,30,0.55)';
+        ctx.shadowColor = 'rgba(255,130,40,0.9)';
+        ctx.shadowBlur = R * 0.42 * Rm;
+        ctx.lineWidth = R * 0.3 * Rm;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.15 * R * Rm, 0, TAU);
+        ctx.stroke();
+
+        // Anel de fótons nítido
+        ctx.strokeStyle = grad;
+        ctx.shadowColor = 'rgba(255,225,170,0.95)';
+        ctx.shadowBlur = R * 0.16 * Rm;
+        ctx.lineWidth = R * 0.085 * Rm;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.14 * R * Rm, 0, TAU);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function render() {
+        const { w, h, dpr, cx, cy, R, tilt, roll } = state;
+        const Rm = 1 + (tilt - 0.3) * 0.35;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0, w, h);
+
+        drawStars();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(roll);
+        ctx.globalCompositeOperation = 'lighter';
+
+        drawAmbient(R, Rm);
+        drawHalo(R, Rm);
+        drawDisc('back', R, Rm);
+
+        // Horizonte de eventos: escuridão absoluta
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, TAU);
+        ctx.fill();
+
+        ctx.globalCompositeOperation = 'lighter';
+        drawPhotonRing(R, Rm);
+        drawDisc('front', R, Rm);
+
+        ctx.restore();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+
+      /* ------------------------------------------------------------------
+         Loop de animação
+         ------------------------------------------------------------------ */
+      let last = performance.now();
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        update(dt);
+
+        const k = Math.min(1, dt * 7);
+        state.tilt += (state.tiltTarget - state.tilt) * k;
+        state.roll += (state.rollTarget - state.roll) * k;
+
+        const settling =
+          Math.abs(state.tiltTarget - state.tilt) > 0.0005 ||
+          Math.abs(state.rollTarget - state.roll) > 0.0005;
+
+        if (!state.paused || settling || dirty) {
+          render();
+          dirty = false;
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      /* ------------------------------------------------------------------
+         Interação: arrastar para inclinar / girar
+         ------------------------------------------------------------------ */
+      let drag = null;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          tilt: state.tiltTarget,
+          roll: state.rollTarget
+        };
+        canvas.classList.add('dragging');
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        state.rollTarget = clamp(drag.roll + dx * 0.0022, -0.55, 0.55);
+        state.tiltTarget = clamp(drag.tilt + dy * 0.0028, 0.08, 0.82);
+        dirty = true;
+      });
+
+      const endDrag = (e) => {
+        if (!drag) return;
+        drag = null;
+        canvas.classList.remove('dragging');
+        if (e && e.pointerId != null) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        }
+      };
+
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      /* ------------------------------------------------------------------
+         Controles: pausar, tela cheia, teclado
+         ------------------------------------------------------------------ */
+      function setPaused(paused) {
+        state.paused = paused;
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseLabel.textContent = paused ? 'Retomar' : 'Pausar';
+        pauseBtn.title = paused ? 'Retomar animação (Espaço)' : 'Pausar animação (Espaço)';
+        last = performance.now();
+        dirty = true;
+      }
+
+      function togglePause() {
+        setPaused(!state.paused);
+      }
+
+      pauseBtn.addEventListener('click', togglePause);
+
+      const canFullscreen = Boolean(document.documentElement.requestFullscreen);
+      if (!canFullscreen) {
+        fullBtn.hidden = true;
+      }
+
+      function toggleFullscreen() {
+        if (!canFullscreen) return;
+        if (!document.fullscreenElement) {
+          const request = document.documentElement.requestFullscreen();
+          if (request && request.catch) request.catch(() => {});
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch?.(() => {});
+        }
+      }
+
+      fullBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('fullscreenchange', () => {
+        const active = Boolean(document.fullscreenElement);
+        fullLabel.textContent = active ? 'Sair da tela cheia' : 'Tela cheia';
+        fullBtn.title = active ? 'Sair da tela cheia (F)' : 'Tela cheia (F)';
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+
+        if (e.code === 'Space') {
+          if (e.target && e.target.closest && e.target.closest('button, a')) return;
+          e.preventDefault();
+          togglePause();
+        } else if (e.key === 'f' || e.key === 'F') {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          toggleFullscreen();
+        }
+      });
+
+      /* ------------------------------------------------------------------
+         Inicialização
+         ------------------------------------------------------------------ */
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resize, 80);
+      });
+
+      resize();
+      setPaused(reduceMotion);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
