@@ -1,4 +1,4 @@
-# Portfólio — Isac de Jesus Santos
+# Isac Santos (Isac de Jesus Santos) — Portfólio
 
 Portfólio pessoal single-page feito à mão com **HTML5, CSS3 e JavaScript puro**, sem frameworks e sem etapa de build. Reúne trajetória, competências, projetos reais, processo de trabalho, FAQ e contato — com tema escuro/dourado por padrão e tema claro persistido no navegador.
 
